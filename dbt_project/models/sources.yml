@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DBT_SAMPLE_MEDIA_DB
+    schema: RAW
+    description: "Raw advertising platform data ingested from ad platforms"
+    tables:
+      - name: ad_campaigns
+        description: "Campaign metadata including channel, objective, budget, and flight dates"
+      - name: ad_creatives
+        description: "Creative assets with format, size, CTA, and platform metadata"
+      - name: ad_spend
+        description: "Daily spend per campaign and creative"
+      - name: ad_impressions
+        description: "Daily impressions, clicks, and video engagement metrics"
+      - name: conversions
+        description: "Conversion events with attribution type and window"
+      - name: revenue
+        description: "Revenue tied to conversion events"

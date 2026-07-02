@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  # -- Staging --
+  - name: stg_campaigns
+    description: "Cleaned campaign metadata"
+    columns:
+      - name: campaign_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_creatives
+    description: "Standardized creative asset metadata"
+    columns:
+      - name: creative_id
+        tests:
+          - unique
+          - not_null
+      - name: format
+        tests:
+          - accepted_values:
+              values: ['static_image', 'video_15s', 'video_30s', 'carousel', 'html5_banner']
+
+  - name: stg_ad_spend
+    description: "Normalized daily ad spend"
+    columns:
+      - name: spend_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_impressions
+    description: "Standardized daily engagement metrics"
+    columns:
+      - name: impression_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_conversions
+    description: "Cleaned conversion events with attribution"
+    columns:
+      - name: conversion_id
+        tests:
+          - unique
+          - not_null
+      - name: conversion_type
+        tests:
+          - accepted_values:
+              values: ['purchase', 'add_to_cart', 'signup', 'lead']
+
+  - name: stg_revenue
+    description: "Normalized revenue data"
+    columns:
+      - name: revenue_id
+        tests:
+          - unique
+          - not_null
+
+  # -- Intermediate --
+  - name: int_creative_engagement
+    description: "Aggregated engagement metrics per creative per day"
+
+  - name: int_creative_spend
+    description: "Aggregated spend per creative per day"
+
+  - name: int_creative_conversions
+    description: "Last-touch attributed conversions with revenue per creative per day"
+
+  # -- Marts --
+  - name: dim_campaigns
+    description: "Campaign dimension table with flight duration"
+    columns:
+      - name: campaign_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_creatives
+    description: "Creative dimension enriched with campaign metadata"
+    columns:
+      - name: creative_id
+        tests:
+          - unique
+          - not_null
+      - name: campaign_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_campaigns')
+              field: campaign_id
+
+  - name: fct_creative_performance
+    description: "Daily creative performance fact with all KPIs (CPM, CPC, CPA, ROAS)"
+    columns:
+      - name: creative_id
+        tests:
+          - not_null
+      - name: metric_date
+        tests:
+          - not_null
+
+  - name: rpt_creative_roas
+    description: "ROAS report by creative format, size, CTA, and platform with performance tiering"
+    columns:
+      - name: creative_id
+        tests:
+          - not_null
+      - name: performance_tier
+        tests:
+          - accepted_values:
+              values: ['top_performer', 'profitable', 'break_even', 'underperforming']

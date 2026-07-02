@@ -1,0 +1,12 @@
+media_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ""
+      user: ""
+      role: ACCOUNTADMIN
+      database: DBT_SAMPLE_MEDIA_DB
+      warehouse: SNOW_INTELLIGENCE_DEMO_WH
+      schema: ANALYTICS
+      threads: 8
