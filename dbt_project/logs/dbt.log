@@ -1,0 +1,1977 @@
+
+
+============================== 17:10:47.889814 | fde179c4-1b7f-4401-8687-4b0bd5b17932 ==============================
+[0m17:10:47.889814 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m17:10:47.890785 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'debug': 'False', 'log_path': '/tmp/dbt/logs', 'version_check': 'True', 'profiles_dir': '/tmp/dbt/', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'log_format': 'default', 'introspect': 'True', 'static_parser': 'True', 'invocation_command': 'dbt ', 'target_path': '/tmp/dbt/target/', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'False'}
+[0m17:10:48.180552 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m17:10:48.237621 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m17:10:48.239078 [info ] [Dummy-1   ]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m17:10:50.134048 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:10:50.136230 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:10:50.181260 [info ] [Dummy-1   ]: Found 13 models, 24 data tests, 6 sources, 474 macros
+[0m17:10:50.184512 [info ] [Dummy-1   ]: 
+[0m17:10:50.185196 [info ] [Dummy-1   ]: Concurrency: 8 threads (target='dev')
+[0m17:10:50.185778 [info ] [Dummy-1   ]: 
+[0m17:10:50.186531 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m17:10:50.188442 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SAMPLE_MEDIA_DB'
+[0m17:10:50.273510 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB"
+[0m17:10:50.274126 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB"} */
+show terse schemas in database DBT_SAMPLE_MEDIA_DB
+    limit 10000
+[0m17:10:50.274599 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:10:51.682155 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 1.407 seconds
+[0m17:10:51.690340 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB, now list_DBT_SAMPLE_MEDIA_DB_ANALYTICS)
+[0m17:10:51.707769 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:10:51.708435 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m17:10:51.708991 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:10:53.131546 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 1.422 seconds
+[0m17:10:53.136241 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:10:53.136840 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+show objects in DBT_SAMPLE_MEDIA_DB.ANALYTICS
+    limit 10000
+    
+;
+[0m17:10:53.453374 [debug] [ThreadPool]: SQL status: SUCCESS 13 in 0.316 seconds
+[0m17:10:53.456133 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:10:53.456659 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m17:10:53.634201 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.177 seconds
+[0m17:10:53.647405 [debug] [Thread-2 (]: Began running node model.media_analytics.rpt_creative_roas
+[0m17:10:53.648457 [info ] [Thread-2 (]: 1 of 1 START sql table model ANALYTICS.rpt_creative_roas ....................... [RUN]
+[0m17:10:53.649246 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB_ANALYTICS, now model.media_analytics.rpt_creative_roas)
+[0m17:10:53.649764 [debug] [Thread-2 (]: Began compiling node model.media_analytics.rpt_creative_roas
+[0m17:10:53.663156 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.rpt_creative_roas"
+[0m17:10:53.664066 [debug] [Thread-2 (]: Began executing node model.media_analytics.rpt_creative_roas
+[0m17:10:53.702658 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.rpt_creative_roas"
+[0m17:10:53.705325 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.rpt_creative_roas"
+[0m17:10:53.706009 [debug] [Thread-2 (]: On model.media_analytics.rpt_creative_roas: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.rpt_creative_roas"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS.rpt_creative_roas
+         as
+        (
+
+with performance as (
+    select
+        f.creative_id,
+        f.campaign_id,
+        d.format,
+        d.size,
+        d.cta_type,
+        d.platform,
+        d.channel,
+        sum(f.total_impressions) as total_impressions,
+        sum(f.total_clicks) as total_clicks,
+        sum(f.total_spend) as total_spend,
+        sum(f.total_conversions) as total_conversions,
+        sum(f.total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.fct_creative_performance f
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS.dim_creatives d
+        on f.creative_id = d.creative_id
+    group by 1, 2, 3, 4, 5, 6, 7
+)
+
+select
+    creative_id,
+    campaign_id,
+    format,
+    size,
+    cta_type,
+    platform,
+    channel,
+    total_impressions,
+    total_clicks,
+    total_spend,
+    total_conversions,
+    total_revenue,
+    -- KPIs
+    round(total_clicks * 100.0 / nullif(total_impressions, 0), 4) as ctr_pct,
+    round(total_spend * 1000.0 / nullif(total_impressions, 0), 2) as cpm,
+    round(total_spend / nullif(total_clicks, 0), 2) as cpc,
+    round(total_spend / nullif(total_conversions, 0), 2) as cpa,
+    round(total_revenue / nullif(total_spend, 0), 4) as roas,
+    -- Performance tier
+    case
+        when total_revenue / nullif(total_spend, 0) >= 5 then 'top_performer'
+        when total_revenue / nullif(total_spend, 0) >= 2 then 'profitable'
+        when total_revenue / nullif(total_spend, 0) >= 1 then 'break_even'
+        else 'underperforming'
+    end as performance_tier
+from performance
+where total_spend > 0
+        );
+[0m17:10:53.706578 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m17:11:05.194732 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 11.488 seconds
+[0m17:11:05.220964 [info ] [Thread-2 (]: 1 of 1 OK created sql table model ANALYTICS.rpt_creative_roas .................. [[32mSUCCESS 1[0m in 11.57s]
+[0m17:11:05.221837 [debug] [Thread-2 (]: Finished running node model.media_analytics.rpt_creative_roas
+[0m17:11:05.225201 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m17:11:05.225689 [debug] [Dummy-1   ]: Connection 'model.media_analytics.rpt_creative_roas' was properly closed.
+[0m17:11:05.226256 [info ] [Dummy-1   ]: 
+[0m17:11:05.226873 [info ] [Dummy-1   ]: Finished running 1 table model in 0 hours 0 minutes and 15.04 seconds (15.04s).
+[0m17:11:05.227666 [debug] [Dummy-1   ]: Command end result
+[0m17:11:05.256229 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:11:05.258230 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:11:05.263910 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m17:11:05.264478 [info ] [Dummy-1   ]: 
+[0m17:11:05.265259 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m17:11:05.265835 [info ] [Dummy-1   ]: 
+[0m17:11:05.266439 [info ] [Dummy-1   ]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+[0m17:11:05.268192 [debug] [Dummy-1   ]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 17.45569, "process_in_blocks": "0", "process_kernel_time": 0.73, "process_mem_max_rss": "540216", "process_out_blocks": "0", "process_user_time": 5.46}
+[0m17:11:05.268831 [debug] [Dummy-1   ]: Command `cli run` succeeded at 17:11:05.268565 after 17.46 seconds
+[0m17:11:05.269325 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 17:18:44.302120 | e407cae3-b710-46dd-8a4d-b4ec74edda75 ==============================
+[0m17:18:44.302120 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m17:18:44.303153 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/tmp/dbt/', 'fail_fast': 'False', 'version_check': 'True', 'log_path': '/tmp/dbt/logs', 'debug': 'False', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'introspect': 'True', 'invocation_command': 'dbt ', 'static_parser': 'True', 'target_path': '/tmp/dbt/target/', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'False'}
+[0m17:18:44.599640 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m17:18:44.660026 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m17:18:44.947648 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m17:18:44.948368 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m17:18:45.115933 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:18:45.118171 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:18:45.164520 [info ] [Dummy-1   ]: Found 13 models, 24 data tests, 6 sources, 474 macros
+[0m17:18:45.167869 [info ] [Dummy-1   ]: 
+[0m17:18:45.168740 [info ] [Dummy-1   ]: Concurrency: 8 threads (target='dev')
+[0m17:18:45.169328 [info ] [Dummy-1   ]: 
+[0m17:18:45.170192 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m17:18:45.171996 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SAMPLE_MEDIA_DB'
+[0m17:18:45.281855 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB"
+[0m17:18:45.282507 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB"} */
+show terse schemas in database DBT_SAMPLE_MEDIA_DB
+    limit 10000
+[0m17:18:45.282977 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:18:46.467796 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 1.185 seconds
+[0m17:18:46.476148 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB, now list_DBT_SAMPLE_MEDIA_DB_ANALYTICS)
+[0m17:18:46.493423 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:18:46.494119 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m17:18:46.494608 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:18:47.223126 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.728 seconds
+[0m17:18:47.227961 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:18:47.228625 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+show objects in DBT_SAMPLE_MEDIA_DB.ANALYTICS
+    limit 10000
+    
+;
+[0m17:18:47.364865 [debug] [ThreadPool]: SQL status: SUCCESS 13 in 0.136 seconds
+[0m17:18:47.367423 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:18:47.367965 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m17:18:47.480455 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.112 seconds
+[0m17:18:47.493313 [debug] [Thread-2 (]: Began running node model.media_analytics.rpt_creative_roas
+[0m17:18:47.494384 [info ] [Thread-2 (]: 1 of 1 START sql table model ANALYTICS.rpt_creative_roas ....................... [RUN]
+[0m17:18:47.495170 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB_ANALYTICS, now model.media_analytics.rpt_creative_roas)
+[0m17:18:47.495734 [debug] [Thread-2 (]: Began compiling node model.media_analytics.rpt_creative_roas
+[0m17:18:47.510572 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.rpt_creative_roas"
+[0m17:18:47.511450 [debug] [Thread-2 (]: Began executing node model.media_analytics.rpt_creative_roas
+[0m17:18:47.550092 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.rpt_creative_roas"
+[0m17:18:47.552830 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.rpt_creative_roas"
+[0m17:18:47.553579 [debug] [Thread-2 (]: On model.media_analytics.rpt_creative_roas: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.rpt_creative_roas"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS.rpt_creative_roas
+         as
+        (
+
+with performance as (
+    select
+        f.creative_id,
+        f.campaign_id,
+        d.format,
+        d.size,
+        d.cta_type,
+        d.platform,
+        d.channel,
+        sum(f.total_impressions) as total_impressions,
+        sum(f.total_clicks) as total_clicks,
+        sum(f.total_spend) as total_spend,
+        sum(f.total_conversions) as total_conversions,
+        sum(f.total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.fct_creative_performance f
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS.dim_creatives d
+        on f.creative_id = d.creative_id
+    group by 1, 2, 3, 4, 5, 6, 7
+)
+
+select
+    creative_id,
+    campaign_id,
+    format,
+    size,
+    cta_type,
+    platform,
+    channel,
+    total_impressions,
+    total_clicks,
+    total_spend,
+    total_conversions,
+    total_revenue,
+    -- KPIs
+    round(total_clicks * 100.0 / nullif(total_impressions, 0), 4) as ctr_pct,
+    round(total_spend * 1000.0 / nullif(total_impressions, 0), 2) as cpm,
+    round(total_spend / nullif(total_clicks, 0), 2) as cpc,
+    round(total_spend / nullif(total_conversions, 0), 2) as cpa,
+    round(total_revenue / nullif(total_spend, 0), 4) as roas,
+    -- Performance tier
+    case
+        when total_revenue / nullif(total_spend, 0) >= 5 then 'top_performer'
+        when total_revenue / nullif(total_spend, 0) >= 2 then 'profitable'
+        when total_revenue / nullif(total_spend, 0) >= 1 then 'break_even'
+        else 'underperforming'
+    end as performance_tier
+from performance
+where total_spend > 0
+        );
+[0m17:18:47.554191 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m17:18:49.622335 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 2.068 seconds
+[0m17:18:49.650898 [info ] [Thread-2 (]: 1 of 1 OK created sql table model ANALYTICS.rpt_creative_roas .................. [[32mSUCCESS 1[0m in 2.15s]
+[0m17:18:49.651796 [debug] [Thread-2 (]: Finished running node model.media_analytics.rpt_creative_roas
+[0m17:18:49.655653 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m17:18:49.656211 [debug] [Dummy-1   ]: Connection 'model.media_analytics.rpt_creative_roas' was properly closed.
+[0m17:18:49.656869 [info ] [Dummy-1   ]: 
+[0m17:18:49.657539 [info ] [Dummy-1   ]: Finished running 1 table model in 0 hours 0 minutes and 4.49 seconds (4.49s).
+[0m17:18:49.658463 [debug] [Dummy-1   ]: Command end result
+[0m17:18:49.688023 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:18:49.690239 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:18:49.696577 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m17:18:49.697266 [info ] [Dummy-1   ]: 
+[0m17:18:49.698159 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m17:18:49.698788 [info ] [Dummy-1   ]: 
+[0m17:18:49.699412 [info ] [Dummy-1   ]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+[0m17:18:49.701102 [debug] [Dummy-1   ]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 5.4777417, "process_in_blocks": "0", "process_kernel_time": 0.83, "process_mem_max_rss": "477516", "process_out_blocks": "0", "process_user_time": 4.19}
+[0m17:18:49.701691 [debug] [Dummy-1   ]: Command `cli run` succeeded at 17:18:49.701458 after 5.48 seconds
+[0m17:18:49.702172 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 17:38:24.608561 | 2b0b0abf-226c-472e-ad55-c6a7b0b2eaa1 ==============================
+[0m17:38:24.608561 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m17:38:24.609682 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'debug': 'False', 'log_path': '/tmp/dbt/logs', 'version_check': 'True', 'profiles_dir': '/tmp/dbt/', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'log_format': 'default', 'static_parser': 'True', 'invocation_command': 'dbt ', 'introspect': 'True', 'target_path': '/tmp/dbt/target/', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'False'}
+[0m17:38:24.932533 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m17:38:25.002243 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m17:38:25.311991 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m17:38:25.312671 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m17:38:25.488366 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:38:25.490900 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:38:25.542691 [info ] [Dummy-1   ]: Found 13 models, 24 data tests, 6 sources, 474 macros
+[0m17:38:25.546550 [info ] [Dummy-1   ]: 
+[0m17:38:25.547411 [info ] [Dummy-1   ]: Concurrency: 8 threads (target='dev')
+[0m17:38:25.548241 [info ] [Dummy-1   ]: 
+[0m17:38:25.549313 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m17:38:25.556486 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SAMPLE_MEDIA_DB'
+[0m17:38:25.670558 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB"
+[0m17:38:25.671238 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB"} */
+show terse schemas in database DBT_SAMPLE_MEDIA_DB
+    limit 10000
+[0m17:38:25.671863 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:38:26.297324 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 0.625 seconds
+[0m17:38:26.301877 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB, now list_DBT_SAMPLE_MEDIA_DB_ANALYTICS)
+[0m17:38:26.319934 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:38:26.320637 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m17:38:26.321243 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:38:27.032589 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.711 seconds
+[0m17:38:27.037719 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:38:27.038495 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+show objects in DBT_SAMPLE_MEDIA_DB.ANALYTICS
+    limit 10000
+    
+;
+[0m17:38:27.189169 [debug] [ThreadPool]: SQL status: SUCCESS 13 in 0.150 seconds
+[0m17:38:27.191928 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"
+[0m17:38:27.192573 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m17:38:27.329481 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.136 seconds
+[0m17:38:27.343885 [debug] [Thread-2 (]: Began running node model.media_analytics.stg_ad_spend
+[0m17:38:27.344803 [debug] [Thread-3 (]: Began running node model.media_analytics.stg_campaigns
+[0m17:38:27.345620 [debug] [Thread-4 (]: Began running node model.media_analytics.stg_conversions
+[0m17:38:27.346416 [debug] [Thread-5 (]: Began running node model.media_analytics.stg_creatives
+[0m17:38:27.347148 [debug] [Thread-6 (]: Began running node model.media_analytics.stg_impressions
+[0m17:38:27.347930 [debug] [Thread-7 (]: Began running node model.media_analytics.stg_revenue
+[0m17:38:27.349007 [info ] [Thread-2 (]: 1 of 13 START sql view model ANALYTICS.stg_ad_spend ............................ [RUN]
+[0m17:38:27.350193 [info ] [Thread-3 (]: 2 of 13 START sql view model ANALYTICS.stg_campaigns ........................... [RUN]
+[0m17:38:27.351317 [info ] [Thread-4 (]: 3 of 13 START sql view model ANALYTICS.stg_conversions ......................... [RUN]
+[0m17:38:27.352451 [info ] [Thread-5 (]: 4 of 13 START sql view model ANALYTICS.stg_creatives ........................... [RUN]
+[0m17:38:27.353585 [info ] [Thread-6 (]: 5 of 13 START sql view model ANALYTICS.stg_impressions ......................... [RUN]
+[0m17:38:27.354673 [info ] [Thread-7 (]: 6 of 13 START sql view model ANALYTICS.stg_revenue ............................. [RUN]
+[0m17:38:27.355543 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB_ANALYTICS, now model.media_analytics.stg_ad_spend)
+[0m17:38:27.356377 [debug] [Thread-3 (]: Acquiring new snowflake connection 'model.media_analytics.stg_campaigns'
+[0m17:38:27.357182 [debug] [Thread-4 (]: Acquiring new snowflake connection 'model.media_analytics.stg_conversions'
+[0m17:38:27.358016 [debug] [Thread-5 (]: Acquiring new snowflake connection 'model.media_analytics.stg_creatives'
+[0m17:38:27.358899 [debug] [Thread-6 (]: Acquiring new snowflake connection 'model.media_analytics.stg_impressions'
+[0m17:38:27.359657 [debug] [Thread-7 (]: Acquiring new snowflake connection 'model.media_analytics.stg_revenue'
+[0m17:38:27.360290 [debug] [Thread-2 (]: Began compiling node model.media_analytics.stg_ad_spend
+[0m17:38:27.360877 [debug] [Thread-3 (]: Began compiling node model.media_analytics.stg_campaigns
+[0m17:38:27.361432 [debug] [Thread-4 (]: Began compiling node model.media_analytics.stg_conversions
+[0m17:38:27.362003 [debug] [Thread-5 (]: Began compiling node model.media_analytics.stg_creatives
+[0m17:38:27.362517 [debug] [Thread-6 (]: Began compiling node model.media_analytics.stg_impressions
+[0m17:38:27.363019 [debug] [Thread-7 (]: Began compiling node model.media_analytics.stg_revenue
+[0m17:38:27.378431 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.stg_ad_spend"
+[0m17:38:27.387784 [debug] [Thread-3 (]: Writing injected SQL for node "model.media_analytics.stg_campaigns"
+[0m17:38:27.398399 [debug] [Thread-4 (]: Writing injected SQL for node "model.media_analytics.stg_conversions"
+[0m17:38:27.407669 [debug] [Thread-5 (]: Writing injected SQL for node "model.media_analytics.stg_creatives"
+[0m17:38:27.416954 [debug] [Thread-6 (]: Writing injected SQL for node "model.media_analytics.stg_impressions"
+[0m17:38:27.427275 [debug] [Thread-7 (]: Writing injected SQL for node "model.media_analytics.stg_revenue"
+[0m17:38:27.428755 [debug] [Thread-2 (]: Began executing node model.media_analytics.stg_ad_spend
+[0m17:38:27.429715 [debug] [Thread-3 (]: Began executing node model.media_analytics.stg_campaigns
+[0m17:38:27.430748 [debug] [Thread-4 (]: Began executing node model.media_analytics.stg_conversions
+[0m17:38:27.431588 [debug] [Thread-5 (]: Began executing node model.media_analytics.stg_creatives
+[0m17:38:27.432580 [debug] [Thread-6 (]: Began executing node model.media_analytics.stg_impressions
+[0m17:38:27.455013 [debug] [Thread-7 (]: Began executing node model.media_analytics.stg_revenue
+[0m17:38:27.502343 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.stg_ad_spend"
+[0m17:38:27.506855 [debug] [Thread-3 (]: Writing runtime sql for node "model.media_analytics.stg_campaigns"
+[0m17:38:27.515745 [debug] [Thread-4 (]: Writing runtime sql for node "model.media_analytics.stg_conversions"
+[0m17:38:27.525574 [debug] [Thread-5 (]: Writing runtime sql for node "model.media_analytics.stg_creatives"
+[0m17:38:27.534458 [debug] [Thread-6 (]: Writing runtime sql for node "model.media_analytics.stg_impressions"
+[0m17:38:27.543834 [debug] [Thread-7 (]: Writing runtime sql for node "model.media_analytics.stg_revenue"
+[0m17:38:27.545941 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.stg_ad_spend"
+[0m17:38:27.547243 [debug] [Thread-3 (]: Using snowflake connection "model.media_analytics.stg_campaigns"
+[0m17:38:27.548800 [debug] [Thread-4 (]: Using snowflake connection "model.media_analytics.stg_conversions"
+[0m17:38:27.550202 [debug] [Thread-5 (]: Using snowflake connection "model.media_analytics.stg_creatives"
+[0m17:38:27.551818 [debug] [Thread-6 (]: Using snowflake connection "model.media_analytics.stg_impressions"
+[0m17:38:27.552530 [debug] [Thread-2 (]: On model.media_analytics.stg_ad_spend: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_ad_spend"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_ad_spend
+  
+   as (
+    
+
+select
+    spend_id,
+    campaign_id,
+    creative_id,
+    spend_date,
+    spend_amount,
+    currency,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_spend
+where spend_amount > 0
+  );
+[0m17:38:27.553590 [debug] [Thread-7 (]: Using snowflake connection "model.media_analytics.stg_revenue"
+[0m17:38:27.554224 [debug] [Thread-3 (]: On model.media_analytics.stg_campaigns: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_campaigns"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_campaigns
+  
+   as (
+    
+
+select
+    campaign_id,
+    campaign_name,
+    lower(channel) as channel,
+    lower(objective) as objective,
+    daily_budget,
+    total_budget,
+    start_date,
+    end_date,
+    lower(status) as status,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_campaigns
+  );
+[0m17:38:27.554885 [debug] [Thread-4 (]: On model.media_analytics.stg_conversions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_conversions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_conversions
+  
+   as (
+    
+
+select
+    conversion_id,
+    creative_id,
+    campaign_id,
+    conversion_date,
+    lower(conversion_type) as conversion_type,
+    lower(attribution_type) as attribution_type,
+    attribution_window_days,
+    quantity,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.conversions
+  );
+[0m17:38:27.555485 [debug] [Thread-5 (]: On model.media_analytics.stg_creatives: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_creatives"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_creatives
+  
+   as (
+    
+
+select
+    creative_id,
+    campaign_id,
+    creative_name,
+    lower(format) as format,
+    size,
+    lower(cta_type) as cta_type,
+    lower(platform) as platform,
+    lower(language) as language,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_creatives
+  );
+[0m17:38:27.556051 [debug] [Thread-6 (]: On model.media_analytics.stg_impressions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_impressions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_impressions
+  
+   as (
+    
+
+select
+    impression_id,
+    creative_id,
+    campaign_id,
+    impression_date,
+    impressions,
+    clicks,
+    video_views,
+    video_completions,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_impressions
+where impressions > 0
+  );
+[0m17:38:27.556599 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m17:38:27.557163 [debug] [Thread-7 (]: On model.media_analytics.stg_revenue: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_revenue"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_revenue
+  
+   as (
+    
+
+select
+    revenue_id,
+    conversion_id,
+    creative_id,
+    campaign_id,
+    revenue_date,
+    revenue_amount,
+    currency
+from DBT_SAMPLE_MEDIA_DB.RAW.revenue
+where revenue_amount > 0
+  );
+[0m17:38:27.557755 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m17:38:27.558405 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m17:38:27.558969 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m17:38:27.559499 [debug] [Thread-6 (]: Opening a new connection, currently in state init
+[0m17:38:27.560339 [debug] [Thread-7 (]: Opening a new connection, currently in state init
+[0m17:38:28.504471 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 0.945 seconds
+[0m17:38:28.505596 [debug] [Thread-7 (]: SQL status: SUCCESS 1 in 0.945 seconds
+[0m17:38:28.529060 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.971 seconds
+[0m17:38:28.530153 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.973 seconds
+[0m17:38:28.531210 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.973 seconds
+[0m17:38:28.532318 [debug] [Thread-6 (]: SQL status: SUCCESS 1 in 0.973 seconds
+[0m17:38:28.555542 [info ] [Thread-5 (]: 4 of 13 OK created sql view model ANALYTICS.stg_creatives ...................... [[32mSUCCESS 1[0m in 1.18s]
+[0m17:38:28.556767 [info ] [Thread-7 (]: 6 of 13 OK created sql view model ANALYTICS.stg_revenue ........................ [[32mSUCCESS 1[0m in 1.18s]
+[0m17:38:28.557891 [info ] [Thread-3 (]: 2 of 13 OK created sql view model ANALYTICS.stg_campaigns ...................... [[32mSUCCESS 1[0m in 1.19s]
+[0m17:38:28.559151 [info ] [Thread-2 (]: 1 of 13 OK created sql view model ANALYTICS.stg_ad_spend ....................... [[32mSUCCESS 1[0m in 1.20s]
+[0m17:38:28.560253 [info ] [Thread-4 (]: 3 of 13 OK created sql view model ANALYTICS.stg_conversions .................... [[32mSUCCESS 1[0m in 1.20s]
+[0m17:38:28.563928 [info ] [Thread-6 (]: 5 of 13 OK created sql view model ANALYTICS.stg_impressions .................... [[32mSUCCESS 1[0m in 1.20s]
+[0m17:38:28.564995 [debug] [Thread-5 (]: Finished running node model.media_analytics.stg_creatives
+[0m17:38:28.565862 [debug] [Thread-7 (]: Finished running node model.media_analytics.stg_revenue
+[0m17:38:28.566661 [debug] [Thread-3 (]: Finished running node model.media_analytics.stg_campaigns
+[0m17:38:28.567420 [debug] [Thread-2 (]: Finished running node model.media_analytics.stg_ad_spend
+[0m17:38:28.568316 [debug] [Thread-4 (]: Finished running node model.media_analytics.stg_conversions
+[0m17:38:28.569054 [debug] [Thread-6 (]: Finished running node model.media_analytics.stg_impressions
+[0m17:38:28.572112 [debug] [Thread-9 (]: Began running node model.media_analytics.dim_campaigns
+[0m17:38:28.573013 [debug] [Thread-8 (]: Began running node model.media_analytics.dim_creatives
+[0m17:38:28.574576 [debug] [Thread-7 (]: Began running node model.media_analytics.int_creative_spend
+[0m17:38:28.576000 [debug] [Thread-5 (]: Began running node model.media_analytics.int_creative_conversions
+[0m17:38:28.577631 [debug] [Thread-3 (]: Began running node model.media_analytics.int_creative_engagement
+[0m17:38:28.578858 [info ] [Thread-9 (]: 7 of 13 START sql table model ANALYTICS.dim_campaigns .......................... [RUN]
+[0m17:38:28.580082 [info ] [Thread-8 (]: 8 of 13 START sql table model ANALYTICS.dim_creatives .......................... [RUN]
+[0m17:38:28.581167 [info ] [Thread-7 (]: 9 of 13 START sql view model ANALYTICS.int_creative_spend ...................... [RUN]
+[0m17:38:28.582249 [info ] [Thread-5 (]: 10 of 13 START sql view model ANALYTICS.int_creative_conversions ............... [RUN]
+[0m17:38:28.583277 [info ] [Thread-3 (]: 11 of 13 START sql view model ANALYTICS.int_creative_engagement ................ [RUN]
+[0m17:38:28.584258 [debug] [Thread-9 (]: Acquiring new snowflake connection 'model.media_analytics.dim_campaigns'
+[0m17:38:28.585072 [debug] [Thread-8 (]: Acquiring new snowflake connection 'model.media_analytics.dim_creatives'
+[0m17:38:28.585843 [debug] [Thread-7 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_revenue, now model.media_analytics.int_creative_spend)
+[0m17:38:28.586554 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_creatives, now model.media_analytics.int_creative_conversions)
+[0m17:38:28.587239 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_campaigns, now model.media_analytics.int_creative_engagement)
+[0m17:38:28.587834 [debug] [Thread-9 (]: Began compiling node model.media_analytics.dim_campaigns
+[0m17:38:28.588575 [debug] [Thread-8 (]: Began compiling node model.media_analytics.dim_creatives
+[0m17:38:28.589171 [debug] [Thread-7 (]: Began compiling node model.media_analytics.int_creative_spend
+[0m17:38:28.589752 [debug] [Thread-5 (]: Began compiling node model.media_analytics.int_creative_conversions
+[0m17:38:28.590294 [debug] [Thread-3 (]: Began compiling node model.media_analytics.int_creative_engagement
+[0m17:38:28.599883 [debug] [Thread-9 (]: Writing injected SQL for node "model.media_analytics.dim_campaigns"
+[0m17:38:28.715301 [debug] [Thread-8 (]: Writing injected SQL for node "model.media_analytics.dim_creatives"
+[0m17:38:28.724461 [debug] [Thread-7 (]: Writing injected SQL for node "model.media_analytics.int_creative_spend"
+[0m17:38:28.735577 [debug] [Thread-5 (]: Writing injected SQL for node "model.media_analytics.int_creative_conversions"
+[0m17:38:28.744637 [debug] [Thread-3 (]: Writing injected SQL for node "model.media_analytics.int_creative_engagement"
+[0m17:38:28.746096 [debug] [Thread-9 (]: Began executing node model.media_analytics.dim_campaigns
+[0m17:38:28.746846 [debug] [Thread-8 (]: Began executing node model.media_analytics.dim_creatives
+[0m17:38:28.747855 [debug] [Thread-7 (]: Began executing node model.media_analytics.int_creative_spend
+[0m17:38:28.748787 [debug] [Thread-5 (]: Began executing node model.media_analytics.int_creative_conversions
+[0m17:38:28.766698 [debug] [Thread-3 (]: Began executing node model.media_analytics.int_creative_engagement
+[0m17:38:28.784357 [debug] [Thread-9 (]: Writing runtime sql for node "model.media_analytics.dim_campaigns"
+[0m17:38:28.793564 [debug] [Thread-8 (]: Writing runtime sql for node "model.media_analytics.dim_creatives"
+[0m17:38:28.802301 [debug] [Thread-7 (]: Writing runtime sql for node "model.media_analytics.int_creative_spend"
+[0m17:38:28.812517 [debug] [Thread-5 (]: Writing runtime sql for node "model.media_analytics.int_creative_conversions"
+[0m17:38:28.821247 [debug] [Thread-3 (]: Writing runtime sql for node "model.media_analytics.int_creative_engagement"
+[0m17:38:28.823183 [debug] [Thread-9 (]: Using snowflake connection "model.media_analytics.dim_campaigns"
+[0m17:38:28.824936 [debug] [Thread-8 (]: Using snowflake connection "model.media_analytics.dim_creatives"
+[0m17:38:28.826774 [debug] [Thread-7 (]: Using snowflake connection "model.media_analytics.int_creative_spend"
+[0m17:38:28.828699 [debug] [Thread-5 (]: Using snowflake connection "model.media_analytics.int_creative_conversions"
+[0m17:38:28.829613 [debug] [Thread-9 (]: On model.media_analytics.dim_campaigns: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.dim_campaigns"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS.dim_campaigns
+         as
+        (
+
+select
+    campaign_id,
+    campaign_name,
+    channel,
+    objective,
+    daily_budget,
+    total_budget,
+    start_date,
+    end_date,
+    status,
+    datediff('day', start_date, end_date) as flight_duration_days,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_campaigns
+        );
+[0m17:38:28.831401 [debug] [Thread-3 (]: Using snowflake connection "model.media_analytics.int_creative_engagement"
+[0m17:38:28.832066 [debug] [Thread-8 (]: On model.media_analytics.dim_creatives: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.dim_creatives"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS.dim_creatives
+         as
+        (
+
+select
+    cr.creative_id,
+    cr.campaign_id,
+    cr.creative_name,
+    cr.format,
+    cr.size,
+    cr.cta_type,
+    cr.platform,
+    cr.language,
+    ca.channel,
+    ca.objective,
+    ca.campaign_name,
+    cr.created_at
+from DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_creatives cr
+left join DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_campaigns ca
+    on cr.campaign_id = ca.campaign_id
+        );
+[0m17:38:28.832772 [debug] [Thread-7 (]: On model.media_analytics.int_creative_spend: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_spend"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.int_creative_spend
+  
+   as (
+    
+
+with daily_spend as (
+    select
+        creative_id,
+        campaign_id,
+        spend_date,
+        sum(spend_amount) as total_spend
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_ad_spend
+    group by 1, 2, 3
+)
+
+select
+    creative_id,
+    campaign_id,
+    spend_date,
+    total_spend
+from daily_spend
+  );
+[0m17:38:28.833481 [debug] [Thread-5 (]: On model.media_analytics.int_creative_conversions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_conversions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.int_creative_conversions
+  
+   as (
+    
+
+with conversions as (
+    select
+        c.creative_id,
+        c.campaign_id,
+        c.conversion_date,
+        c.conversion_type,
+        c.attribution_type,
+        c.attribution_window_days,
+        sum(c.quantity) as total_conversions,
+        sum(r.revenue_amount) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_conversions c
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_revenue r
+        on c.conversion_id = r.conversion_id
+    where c.attribution_type = 'last_touch'
+    group by 1, 2, 3, 4, 5, 6
+)
+
+select
+    creative_id,
+    campaign_id,
+    conversion_date,
+    conversion_type,
+    attribution_type,
+    attribution_window_days,
+    total_conversions,
+    coalesce(total_revenue, 0) as total_revenue
+from conversions
+  );
+[0m17:38:28.834131 [debug] [Thread-9 (]: Opening a new connection, currently in state init
+[0m17:38:28.834776 [debug] [Thread-3 (]: On model.media_analytics.int_creative_engagement: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_engagement"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS.int_creative_engagement
+  
+   as (
+    
+
+with impressions as (
+    select
+        creative_id,
+        campaign_id,
+        impression_date,
+        sum(impressions) as total_impressions,
+        sum(clicks) as total_clicks,
+        sum(video_views) as total_video_views,
+        sum(video_completions) as total_video_completions
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.stg_impressions
+    group by 1, 2, 3
+)
+
+select
+    i.creative_id,
+    i.campaign_id,
+    i.impression_date,
+    i.total_impressions,
+    i.total_clicks,
+    i.total_video_views,
+    i.total_video_completions,
+    round(i.total_clicks * 100.0 / nullif(i.total_impressions, 0), 4) as ctr,
+    round(i.total_video_completions * 100.0 / nullif(i.total_video_views, 0), 2) as video_completion_rate
+from impressions i
+  );
+[0m17:38:28.835395 [debug] [Thread-8 (]: Opening a new connection, currently in state init
+[0m17:38:28.835937 [debug] [Thread-7 (]: Opening a new connection, currently in state init
+[0m17:38:28.836500 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m17:38:28.837272 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m17:38:29.893470 [debug] [Thread-7 (]: SQL status: SUCCESS 1 in 1.057 seconds
+[0m17:38:29.897322 [info ] [Thread-7 (]: 9 of 13 OK created sql view model ANALYTICS.int_creative_spend ................. [[32mSUCCESS 1[0m in 1.31s]
+[0m17:38:29.898359 [debug] [Thread-7 (]: Finished running node model.media_analytics.int_creative_spend
+[0m17:38:29.926003 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 1.089 seconds
+[0m17:38:29.929960 [info ] [Thread-5 (]: 10 of 13 OK created sql view model ANALYTICS.int_creative_conversions .......... [[32mSUCCESS 1[0m in 1.34s]
+[0m17:38:29.931176 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 1.094 seconds
+[0m17:38:29.932309 [debug] [Thread-5 (]: Finished running node model.media_analytics.int_creative_conversions
+[0m17:38:29.935893 [info ] [Thread-3 (]: 11 of 13 OK created sql view model ANALYTICS.int_creative_engagement ........... [[32mSUCCESS 1[0m in 1.35s]
+[0m17:38:29.937471 [debug] [Thread-3 (]: Finished running node model.media_analytics.int_creative_engagement
+[0m17:38:29.939029 [debug] [Thread-2 (]: Began running node model.media_analytics.fct_creative_performance
+[0m17:38:29.940071 [info ] [Thread-2 (]: 12 of 13 START sql table model ANALYTICS.fct_creative_performance .............. [RUN]
+[0m17:38:29.940919 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_ad_spend, now model.media_analytics.fct_creative_performance)
+[0m17:38:29.941539 [debug] [Thread-2 (]: Began compiling node model.media_analytics.fct_creative_performance
+[0m17:38:29.951144 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.fct_creative_performance"
+[0m17:38:29.952054 [debug] [Thread-2 (]: Began executing node model.media_analytics.fct_creative_performance
+[0m17:38:29.960665 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.fct_creative_performance"
+[0m17:38:29.965345 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.fct_creative_performance"
+[0m17:38:29.966178 [debug] [Thread-2 (]: On model.media_analytics.fct_creative_performance: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.fct_creative_performance"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS.fct_creative_performance
+         as
+        (
+
+with engagement as (
+    select
+        creative_id,
+        campaign_id,
+        impression_date as metric_date,
+        total_impressions,
+        total_clicks,
+        total_video_views,
+        total_video_completions,
+        ctr,
+        video_completion_rate
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.int_creative_engagement
+),
+
+spend as (
+    select
+        creative_id,
+        campaign_id,
+        spend_date as metric_date,
+        total_spend
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.int_creative_spend
+),
+
+conversions as (
+    select
+        creative_id,
+        campaign_id,
+        conversion_date as metric_date,
+        sum(total_conversions) as total_conversions,
+        sum(total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.int_creative_conversions
+    group by 1, 2, 3
+)
+
+select
+    e.creative_id,
+    e.campaign_id,
+    e.metric_date,
+    -- Engagement
+    e.total_impressions,
+    e.total_clicks,
+    e.total_video_views,
+    e.total_video_completions,
+    e.ctr,
+    e.video_completion_rate,
+    -- Spend
+    coalesce(s.total_spend, 0) as total_spend,
+    -- Conversions & Revenue
+    coalesce(c.total_conversions, 0) as total_conversions,
+    coalesce(c.total_revenue, 0) as total_revenue,
+    -- Derived KPIs
+    round(coalesce(s.total_spend, 0) * 1000.0 / nullif(e.total_impressions, 0), 2) as cpm,
+    round(coalesce(s.total_spend, 0) / nullif(e.total_clicks, 0), 2) as cpc,
+    round(coalesce(s.total_spend, 0) / nullif(c.total_conversions, 0), 2) as cpa,
+    round(coalesce(c.total_revenue, 0) / nullif(s.total_spend, 0), 4) as roas
+from engagement e
+left join spend s
+    on e.creative_id = s.creative_id
+    and e.campaign_id = s.campaign_id
+    and e.metric_date = s.metric_date
+left join conversions c
+    on e.creative_id = c.creative_id
+    and e.campaign_id = c.campaign_id
+    and e.metric_date = c.metric_date
+        );
+[0m17:38:29.966871 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m17:38:30.841530 [debug] [Thread-9 (]: SQL status: SUCCESS 1 in 2.007 seconds
+[0m17:38:30.845254 [info ] [Thread-9 (]: 7 of 13 OK created sql table model ANALYTICS.dim_campaigns ..................... [[32mSUCCESS 1[0m in 2.26s]
+[0m17:38:30.846281 [debug] [Thread-9 (]: Finished running node model.media_analytics.dim_campaigns
+[0m17:38:30.937993 [debug] [Thread-8 (]: SQL status: SUCCESS 1 in 2.102 seconds
+[0m17:38:30.941704 [info ] [Thread-8 (]: 8 of 13 OK created sql table model ANALYTICS.dim_creatives ..................... [[32mSUCCESS 1[0m in 2.36s]
+[0m17:38:30.942647 [debug] [Thread-8 (]: Finished running node model.media_analytics.dim_creatives
+[0m17:38:33.276654 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 3.310 seconds
+[0m17:38:33.280448 [info ] [Thread-2 (]: 12 of 13 OK created sql table model ANALYTICS.fct_creative_performance ......... [[32mSUCCESS 1[0m in 3.34s]
+[0m17:38:33.281381 [debug] [Thread-2 (]: Finished running node model.media_analytics.fct_creative_performance
+[0m17:38:33.283402 [debug] [Thread-4 (]: Began running node model.media_analytics.rpt_creative_roas
+[0m17:38:33.284702 [info ] [Thread-4 (]: 13 of 13 START sql table model ANALYTICS.rpt_creative_roas ..................... [RUN]
+[0m17:38:33.285611 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_conversions, now model.media_analytics.rpt_creative_roas)
+[0m17:38:33.286242 [debug] [Thread-4 (]: Began compiling node model.media_analytics.rpt_creative_roas
+[0m17:38:33.295823 [debug] [Thread-4 (]: Writing injected SQL for node "model.media_analytics.rpt_creative_roas"
+[0m17:38:33.296835 [debug] [Thread-4 (]: Began executing node model.media_analytics.rpt_creative_roas
+[0m17:38:33.305381 [debug] [Thread-4 (]: Writing runtime sql for node "model.media_analytics.rpt_creative_roas"
+[0m17:38:33.308102 [debug] [Thread-4 (]: Using snowflake connection "model.media_analytics.rpt_creative_roas"
+[0m17:38:33.309049 [debug] [Thread-4 (]: On model.media_analytics.rpt_creative_roas: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.rpt_creative_roas"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS.rpt_creative_roas
+         as
+        (
+
+with performance as (
+    select
+        f.creative_id,
+        f.campaign_id,
+        d.format,
+        d.size,
+        d.cta_type,
+        d.platform,
+        d.channel,
+        sum(f.total_impressions) as total_impressions,
+        sum(f.total_clicks) as total_clicks,
+        sum(f.total_spend) as total_spend,
+        sum(f.total_conversions) as total_conversions,
+        sum(f.total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS.fct_creative_performance f
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS.dim_creatives d
+        on f.creative_id = d.creative_id
+    group by 1, 2, 3, 4, 5, 6, 7
+)
+
+select
+    creative_id,
+    campaign_id,
+    format,
+    size,
+    cta_type,
+    platform,
+    channel,
+    total_impressions,
+    total_clicks,
+    total_spend,
+    total_conversions,
+    total_revenue,
+    -- KPIs
+    round(total_clicks * 100.0 / nullif(total_impressions, 0), 4) as ctr_pct,
+    round(total_spend * 1000.0 / nullif(total_impressions, 0), 2) as cpm,
+    round(total_spend / nullif(total_clicks, 0), 2) as cpc,
+    round(total_spend / nullif(total_conversions, 0), 2) as cpa,
+    round(total_revenue / nullif(total_spend, 0), 4) as roas,
+    -- Performance tier
+    case
+        when total_revenue / nullif(total_spend, 0) >= 5 then 'top_performer'
+        when total_revenue / nullif(total_spend, 0) >= 2 then 'profitable'
+        when total_revenue / nullif(total_spend, 0) >= 1 then 'break_even'
+        else 'underperforming'
+    end as performance_tier
+from performance
+where total_spend > 0
+        );
+[0m17:38:33.309750 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m17:38:35.310490 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 2.001 seconds
+[0m17:38:35.314094 [info ] [Thread-4 (]: 13 of 13 OK created sql table model ANALYTICS.rpt_creative_roas ................ [[32mSUCCESS 1[0m in 2.03s]
+[0m17:38:35.314975 [debug] [Thread-4 (]: Finished running node model.media_analytics.rpt_creative_roas
+[0m17:38:35.319947 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m17:38:35.320864 [debug] [Dummy-1   ]: Connection 'model.media_analytics.fct_creative_performance' was properly closed.
+[0m17:38:35.321712 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_engagement' was properly closed.
+[0m17:38:35.322239 [debug] [Dummy-1   ]: Connection 'model.media_analytics.rpt_creative_roas' was properly closed.
+[0m17:38:35.322716 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_conversions' was properly closed.
+[0m17:38:35.323175 [debug] [Dummy-1   ]: Connection 'model.media_analytics.stg_impressions' was properly closed.
+[0m17:38:35.323580 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_spend' was properly closed.
+[0m17:38:35.323985 [debug] [Dummy-1   ]: Connection 'model.media_analytics.dim_campaigns' was properly closed.
+[0m17:38:35.324391 [debug] [Dummy-1   ]: Connection 'model.media_analytics.dim_creatives' was properly closed.
+[0m17:38:35.325211 [info ] [Dummy-1   ]: 
+[0m17:38:35.325925 [info ] [Dummy-1   ]: Finished running 4 table models, 9 view models in 0 hours 0 minutes and 9.78 seconds (9.78s).
+[0m17:38:35.328315 [debug] [Dummy-1   ]: Command end result
+[0m17:38:35.359672 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:38:35.362229 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:38:35.370015 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m17:38:35.370804 [info ] [Dummy-1   ]: 
+[0m17:38:35.371677 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m17:38:35.372419 [info ] [Dummy-1   ]: 
+[0m17:38:35.373122 [info ] [Dummy-1   ]: Done. PASS=13 WARN=0 ERROR=0 SKIP=0 TOTAL=13
+[0m17:38:35.375129 [debug] [Dummy-1   ]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 10.85126, "process_in_blocks": "0", "process_kernel_time": 0.8, "process_mem_max_rss": "491056", "process_out_blocks": "0", "process_user_time": 5.41}
+[0m17:38:35.375863 [debug] [Dummy-1   ]: Command `cli run` succeeded at 17:38:35.375576 after 10.85 seconds
+[0m17:38:35.376445 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 17:53:46.995731 | 43dc1a26-425c-4c44-8ad9-d2216d2c153c ==============================
+[0m17:53:46.995731 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m17:53:46.996898 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/tmp/dbt/', 'fail_fast': 'False', 'warn_error': 'None', 'log_path': '/tmp/dbt/logs', 'debug': 'False', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'invocation_command': 'dbt ', 'static_parser': 'True', 'target_path': '/tmp/dbt/target/', 'log_format': 'default', 'send_anonymous_usage_stats': 'False'}
+[0m17:53:47.378666 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m17:53:47.449842 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m17:53:47.764718 [info ] [Dummy-1   ]: Unable to do partial parsing because profile has changed
+[0m17:53:50.281734 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:53:50.284678 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:53:50.343383 [info ] [Dummy-1   ]: Found 13 models, 24 data tests, 6 sources, 474 macros
+[0m17:53:50.347552 [info ] [Dummy-1   ]: 
+[0m17:53:50.348397 [info ] [Dummy-1   ]: Concurrency: 8 threads (target='dev')
+[0m17:53:50.349092 [info ] [Dummy-1   ]: 
+[0m17:53:50.349980 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m17:53:50.358522 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SAMPLE_MEDIA_DB'
+[0m17:53:50.471876 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB"
+[0m17:53:50.472598 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB"} */
+show terse schemas in database DBT_SAMPLE_MEDIA_DB
+    limit 10000
+[0m17:53:50.473122 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:53:51.220982 [debug] [ThreadPool]: SQL status: SUCCESS 5 in 0.748 seconds
+[0m17:53:51.226687 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV'
+[0m17:53:51.249921 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"
+[0m17:53:51.250578 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m17:53:51.251067 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m17:53:51.940536 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.689 seconds
+[0m17:53:51.946379 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"
+[0m17:53:51.947054 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"} */
+show objects in DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV
+    limit 10000
+    
+;
+[0m17:53:52.067338 [debug] [ThreadPool]: SQL status: SUCCESS 0 in 0.120 seconds
+[0m17:53:52.070121 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"
+[0m17:53:52.070719 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m17:53:52.171538 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.100 seconds
+[0m17:53:52.181831 [debug] [Thread-2 (]: Began running node model.media_analytics.stg_ad_spend
+[0m17:53:52.182731 [debug] [Thread-3 (]: Began running node model.media_analytics.stg_campaigns
+[0m17:53:52.183537 [debug] [Thread-4 (]: Began running node model.media_analytics.stg_conversions
+[0m17:53:52.184349 [debug] [Thread-5 (]: Began running node model.media_analytics.stg_creatives
+[0m17:53:52.185188 [debug] [Thread-6 (]: Began running node model.media_analytics.stg_impressions
+[0m17:53:52.188083 [debug] [Thread-7 (]: Began running node model.media_analytics.stg_revenue
+[0m17:53:52.189265 [info ] [Thread-2 (]: 1 of 13 START sql view model ANALYTICS_DEV.stg_ad_spend ........................ [RUN]
+[0m17:53:52.190386 [info ] [Thread-3 (]: 2 of 13 START sql view model ANALYTICS_DEV.stg_campaigns ....................... [RUN]
+[0m17:53:52.191411 [info ] [Thread-4 (]: 3 of 13 START sql view model ANALYTICS_DEV.stg_conversions ..................... [RUN]
+[0m17:53:52.192385 [info ] [Thread-5 (]: 4 of 13 START sql view model ANALYTICS_DEV.stg_creatives ....................... [RUN]
+[0m17:53:52.193340 [info ] [Thread-6 (]: 5 of 13 START sql view model ANALYTICS_DEV.stg_impressions ..................... [RUN]
+[0m17:53:52.194268 [info ] [Thread-7 (]: 6 of 13 START sql view model ANALYTICS_DEV.stg_revenue ......................... [RUN]
+[0m17:53:52.195090 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV, now model.media_analytics.stg_ad_spend)
+[0m17:53:52.195745 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB, now model.media_analytics.stg_campaigns)
+[0m17:53:52.196622 [debug] [Thread-4 (]: Acquiring new snowflake connection 'model.media_analytics.stg_conversions'
+[0m17:53:52.197412 [debug] [Thread-5 (]: Acquiring new snowflake connection 'model.media_analytics.stg_creatives'
+[0m17:53:52.198192 [debug] [Thread-6 (]: Acquiring new snowflake connection 'model.media_analytics.stg_impressions'
+[0m17:53:52.199040 [debug] [Thread-7 (]: Acquiring new snowflake connection 'model.media_analytics.stg_revenue'
+[0m17:53:52.199687 [debug] [Thread-2 (]: Began compiling node model.media_analytics.stg_ad_spend
+[0m17:53:52.200302 [debug] [Thread-3 (]: Began compiling node model.media_analytics.stg_campaigns
+[0m17:53:52.200904 [debug] [Thread-4 (]: Began compiling node model.media_analytics.stg_conversions
+[0m17:53:52.201468 [debug] [Thread-5 (]: Began compiling node model.media_analytics.stg_creatives
+[0m17:53:52.202017 [debug] [Thread-6 (]: Began compiling node model.media_analytics.stg_impressions
+[0m17:53:52.202572 [debug] [Thread-7 (]: Began compiling node model.media_analytics.stg_revenue
+[0m17:53:52.220222 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.stg_ad_spend"
+[0m17:53:52.232398 [debug] [Thread-3 (]: Writing injected SQL for node "model.media_analytics.stg_campaigns"
+[0m17:53:52.246768 [debug] [Thread-4 (]: Writing injected SQL for node "model.media_analytics.stg_conversions"
+[0m17:53:52.258816 [debug] [Thread-5 (]: Writing injected SQL for node "model.media_analytics.stg_creatives"
+[0m17:53:52.272565 [debug] [Thread-6 (]: Writing injected SQL for node "model.media_analytics.stg_impressions"
+[0m17:53:52.284503 [debug] [Thread-7 (]: Writing injected SQL for node "model.media_analytics.stg_revenue"
+[0m17:53:52.285940 [debug] [Thread-2 (]: Began executing node model.media_analytics.stg_ad_spend
+[0m17:53:52.286972 [debug] [Thread-3 (]: Began executing node model.media_analytics.stg_campaigns
+[0m17:53:52.287766 [debug] [Thread-4 (]: Began executing node model.media_analytics.stg_conversions
+[0m17:53:52.288837 [debug] [Thread-5 (]: Began executing node model.media_analytics.stg_creatives
+[0m17:53:52.289854 [debug] [Thread-6 (]: Began executing node model.media_analytics.stg_impressions
+[0m17:53:52.307438 [debug] [Thread-7 (]: Began executing node model.media_analytics.stg_revenue
+[0m17:53:52.373841 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.stg_ad_spend"
+[0m17:53:52.383912 [debug] [Thread-3 (]: Writing runtime sql for node "model.media_analytics.stg_campaigns"
+[0m17:53:52.395014 [debug] [Thread-4 (]: Writing runtime sql for node "model.media_analytics.stg_conversions"
+[0m17:53:52.407173 [debug] [Thread-5 (]: Writing runtime sql for node "model.media_analytics.stg_creatives"
+[0m17:53:52.418011 [debug] [Thread-6 (]: Writing runtime sql for node "model.media_analytics.stg_impressions"
+[0m17:53:52.574918 [debug] [Thread-7 (]: Writing runtime sql for node "model.media_analytics.stg_revenue"
+[0m17:53:52.576995 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.stg_ad_spend"
+[0m17:53:52.578657 [debug] [Thread-3 (]: Using snowflake connection "model.media_analytics.stg_campaigns"
+[0m17:53:52.580287 [debug] [Thread-4 (]: Using snowflake connection "model.media_analytics.stg_conversions"
+[0m17:53:52.581873 [debug] [Thread-5 (]: Using snowflake connection "model.media_analytics.stg_creatives"
+[0m17:53:52.583266 [debug] [Thread-6 (]: Using snowflake connection "model.media_analytics.stg_impressions"
+[0m17:53:52.583994 [debug] [Thread-2 (]: On model.media_analytics.stg_ad_spend: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_ad_spend"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_ad_spend
+  
+   as (
+    
+
+select
+    spend_id,
+    campaign_id,
+    creative_id,
+    spend_date,
+    spend_amount,
+    currency,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_spend
+where spend_amount > 0
+  );
+[0m17:53:52.585162 [debug] [Thread-7 (]: Using snowflake connection "model.media_analytics.stg_revenue"
+[0m17:53:52.585793 [debug] [Thread-3 (]: On model.media_analytics.stg_campaigns: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_campaigns"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_campaigns
+  
+   as (
+    
+
+select
+    campaign_id,
+    campaign_name,
+    lower(channel) as channel,
+    lower(objective) as objective,
+    daily_budget,
+    total_budget,
+    start_date,
+    end_date,
+    lower(status) as status,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_campaigns
+  );
+[0m17:53:52.586451 [debug] [Thread-4 (]: On model.media_analytics.stg_conversions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_conversions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_conversions
+  
+   as (
+    
+
+select
+    conversion_id,
+    creative_id,
+    campaign_id,
+    conversion_date,
+    lower(conversion_type) as conversion_type,
+    lower(attribution_type) as attribution_type,
+    attribution_window_days,
+    quantity,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.conversions
+  );
+[0m17:53:52.587097 [debug] [Thread-5 (]: On model.media_analytics.stg_creatives: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_creatives"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_creatives
+  
+   as (
+    
+
+select
+    creative_id,
+    campaign_id,
+    creative_name,
+    lower(format) as format,
+    size,
+    lower(cta_type) as cta_type,
+    lower(platform) as platform,
+    lower(language) as language,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_creatives
+  );
+[0m17:53:52.587733 [debug] [Thread-6 (]: On model.media_analytics.stg_impressions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_impressions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_impressions
+  
+   as (
+    
+
+select
+    impression_id,
+    creative_id,
+    campaign_id,
+    impression_date,
+    impressions,
+    clicks,
+    video_views,
+    video_completions,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_impressions
+where impressions > 0
+  );
+[0m17:53:52.588400 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m17:53:52.589062 [debug] [Thread-7 (]: On model.media_analytics.stg_revenue: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_revenue"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_revenue
+  
+   as (
+    
+
+select
+    revenue_id,
+    conversion_id,
+    creative_id,
+    campaign_id,
+    revenue_date,
+    revenue_amount,
+    currency
+from DBT_SAMPLE_MEDIA_DB.RAW.revenue
+where revenue_amount > 0
+  );
+[0m17:53:52.589649 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m17:53:52.590203 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m17:53:52.590755 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m17:53:52.591274 [debug] [Thread-6 (]: Opening a new connection, currently in state init
+[0m17:53:52.591935 [debug] [Thread-7 (]: Opening a new connection, currently in state init
+[0m17:53:53.556616 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.968 seconds
+[0m17:53:53.580271 [debug] [Thread-7 (]: SQL status: SUCCESS 1 in 0.988 seconds
+[0m17:53:53.586545 [debug] [Thread-6 (]: SQL status: SUCCESS 1 in 0.995 seconds
+[0m17:53:53.587492 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.997 seconds
+[0m17:53:53.590666 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 1.000 seconds
+[0m17:53:53.600850 [info ] [Thread-2 (]: 1 of 13 OK created sql view model ANALYTICS_DEV.stg_ad_spend ................... [[32mSUCCESS 1[0m in 1.39s]
+[0m17:53:53.601831 [info ] [Thread-7 (]: 6 of 13 OK created sql view model ANALYTICS_DEV.stg_revenue .................... [[32mSUCCESS 1[0m in 1.40s]
+[0m17:53:53.604910 [info ] [Thread-5 (]: 4 of 13 OK created sql view model ANALYTICS_DEV.stg_creatives .................. [[32mSUCCESS 1[0m in 1.41s]
+[0m17:53:53.605895 [info ] [Thread-6 (]: 5 of 13 OK created sql view model ANALYTICS_DEV.stg_impressions ................ [[32mSUCCESS 1[0m in 1.40s]
+[0m17:53:53.606840 [info ] [Thread-4 (]: 3 of 13 OK created sql view model ANALYTICS_DEV.stg_conversions ................ [[32mSUCCESS 1[0m in 1.40s]
+[0m17:53:53.607776 [debug] [Thread-2 (]: Finished running node model.media_analytics.stg_ad_spend
+[0m17:53:53.608700 [debug] [Thread-7 (]: Finished running node model.media_analytics.stg_revenue
+[0m17:53:53.609576 [debug] [Thread-5 (]: Finished running node model.media_analytics.stg_creatives
+[0m17:53:53.610418 [debug] [Thread-6 (]: Finished running node model.media_analytics.stg_impressions
+[0m17:53:53.611242 [debug] [Thread-4 (]: Finished running node model.media_analytics.stg_conversions
+[0m17:53:53.613004 [debug] [Thread-9 (]: Began running node model.media_analytics.int_creative_spend
+[0m17:53:53.615130 [debug] [Thread-2 (]: Began running node model.media_analytics.int_creative_engagement
+[0m17:53:53.616417 [debug] [Thread-7 (]: Began running node model.media_analytics.int_creative_conversions
+[0m17:53:53.617321 [info ] [Thread-9 (]: 7 of 13 START sql view model ANALYTICS_DEV.int_creative_spend .................. [RUN]
+[0m17:53:53.618201 [info ] [Thread-2 (]: 8 of 13 START sql view model ANALYTICS_DEV.int_creative_engagement ............. [RUN]
+[0m17:53:53.619154 [info ] [Thread-7 (]: 9 of 13 START sql view model ANALYTICS_DEV.int_creative_conversions ............ [RUN]
+[0m17:53:53.620006 [debug] [Thread-9 (]: Acquiring new snowflake connection 'model.media_analytics.int_creative_spend'
+[0m17:53:53.620672 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_ad_spend, now model.media_analytics.int_creative_engagement)
+[0m17:53:53.621680 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 1.032 seconds
+[0m17:53:53.622362 [debug] [Thread-7 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_revenue, now model.media_analytics.int_creative_conversions)
+[0m17:53:53.622990 [debug] [Thread-9 (]: Began compiling node model.media_analytics.int_creative_spend
+[0m17:53:53.623549 [debug] [Thread-2 (]: Began compiling node model.media_analytics.int_creative_engagement
+[0m17:53:53.626881 [info ] [Thread-3 (]: 2 of 13 OK created sql view model ANALYTICS_DEV.stg_campaigns .................. [[32mSUCCESS 1[0m in 1.43s]
+[0m17:53:53.627544 [debug] [Thread-7 (]: Began compiling node model.media_analytics.int_creative_conversions
+[0m17:53:53.641078 [debug] [Thread-9 (]: Writing injected SQL for node "model.media_analytics.int_creative_spend"
+[0m17:53:53.652113 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.int_creative_engagement"
+[0m17:53:53.653089 [debug] [Thread-3 (]: Finished running node model.media_analytics.stg_campaigns
+[0m17:53:53.664533 [debug] [Thread-7 (]: Writing injected SQL for node "model.media_analytics.int_creative_conversions"
+[0m17:53:53.666069 [debug] [Thread-9 (]: Began executing node model.media_analytics.int_creative_spend
+[0m17:53:53.667301 [debug] [Thread-2 (]: Began executing node model.media_analytics.int_creative_engagement
+[0m17:53:53.668203 [debug] [Thread-6 (]: Began running node model.media_analytics.dim_campaigns
+[0m17:53:53.669069 [debug] [Thread-8 (]: Began running node model.media_analytics.dim_creatives
+[0m17:53:53.683046 [debug] [Thread-9 (]: Writing runtime sql for node "model.media_analytics.int_creative_spend"
+[0m17:53:53.683707 [debug] [Thread-7 (]: Began executing node model.media_analytics.int_creative_conversions
+[0m17:53:53.694613 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.int_creative_engagement"
+[0m17:53:53.700399 [info ] [Thread-6 (]: 10 of 13 START sql table model ANALYTICS_DEV.dim_campaigns ..................... [RUN]
+[0m17:53:53.701560 [info ] [Thread-8 (]: 11 of 13 START sql table model ANALYTICS_DEV.dim_creatives ..................... [RUN]
+[0m17:53:53.714781 [debug] [Thread-7 (]: Writing runtime sql for node "model.media_analytics.int_creative_conversions"
+[0m17:53:53.716318 [debug] [Thread-9 (]: Using snowflake connection "model.media_analytics.int_creative_spend"
+[0m17:53:53.717292 [debug] [Thread-6 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_impressions, now model.media_analytics.dim_campaigns)
+[0m17:53:53.719357 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.int_creative_engagement"
+[0m17:53:53.720141 [debug] [Thread-8 (]: Acquiring new snowflake connection 'model.media_analytics.dim_creatives'
+[0m17:53:53.721020 [debug] [Thread-9 (]: On model.media_analytics.int_creative_spend: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_spend"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_spend
+  
+   as (
+    
+
+with daily_spend as (
+    select
+        creative_id,
+        campaign_id,
+        spend_date,
+        sum(spend_amount) as total_spend
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_ad_spend
+    group by 1, 2, 3
+)
+
+select
+    creative_id,
+    campaign_id,
+    spend_date,
+    total_spend
+from daily_spend
+  );
+[0m17:53:53.723074 [debug] [Thread-7 (]: Using snowflake connection "model.media_analytics.int_creative_conversions"
+[0m17:53:53.723679 [debug] [Thread-6 (]: Began compiling node model.media_analytics.dim_campaigns
+[0m17:53:53.724412 [debug] [Thread-2 (]: On model.media_analytics.int_creative_engagement: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_engagement"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_engagement
+  
+   as (
+    
+
+with impressions as (
+    select
+        creative_id,
+        campaign_id,
+        impression_date,
+        sum(impressions) as total_impressions,
+        sum(clicks) as total_clicks,
+        sum(video_views) as total_video_views,
+        sum(video_completions) as total_video_completions
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_impressions
+    group by 1, 2, 3
+)
+
+select
+    i.creative_id,
+    i.campaign_id,
+    i.impression_date,
+    i.total_impressions,
+    i.total_clicks,
+    i.total_video_views,
+    i.total_video_completions,
+    round(i.total_clicks * 100.0 / nullif(i.total_impressions, 0), 4) as ctr,
+    round(i.total_video_completions * 100.0 / nullif(i.total_video_views, 0), 2) as video_completion_rate
+from impressions i
+  );
+[0m17:53:53.725072 [debug] [Thread-8 (]: Began compiling node model.media_analytics.dim_creatives
+[0m17:53:53.725656 [debug] [Thread-9 (]: Opening a new connection, currently in state init
+[0m17:53:53.726348 [debug] [Thread-7 (]: On model.media_analytics.int_creative_conversions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_conversions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_conversions
+  
+   as (
+    
+
+with conversions as (
+    select
+        c.creative_id,
+        c.campaign_id,
+        c.conversion_date,
+        c.conversion_type,
+        c.attribution_type,
+        c.attribution_window_days,
+        sum(c.quantity) as total_conversions,
+        sum(r.revenue_amount) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_conversions c
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_revenue r
+        on c.conversion_id = r.conversion_id
+    where c.attribution_type = 'last_touch'
+    group by 1, 2, 3, 4, 5, 6
+)
+
+select
+    creative_id,
+    campaign_id,
+    conversion_date,
+    conversion_type,
+    attribution_type,
+    attribution_window_days,
+    total_conversions,
+    coalesce(total_revenue, 0) as total_revenue
+from conversions
+  );
+[0m17:53:53.737715 [debug] [Thread-6 (]: Writing injected SQL for node "model.media_analytics.dim_campaigns"
+[0m17:53:53.738448 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m17:53:53.752000 [debug] [Thread-8 (]: Writing injected SQL for node "model.media_analytics.dim_creatives"
+[0m17:53:53.752940 [debug] [Thread-7 (]: Opening a new connection, currently in state init
+[0m17:53:53.754038 [debug] [Thread-6 (]: Began executing node model.media_analytics.dim_campaigns
+[0m17:53:53.755143 [debug] [Thread-8 (]: Began executing node model.media_analytics.dim_creatives
+[0m17:53:53.806604 [debug] [Thread-6 (]: Writing runtime sql for node "model.media_analytics.dim_campaigns"
+[0m17:53:53.827324 [debug] [Thread-8 (]: Writing runtime sql for node "model.media_analytics.dim_creatives"
+[0m17:53:53.829952 [debug] [Thread-6 (]: Using snowflake connection "model.media_analytics.dim_campaigns"
+[0m17:53:53.831752 [debug] [Thread-8 (]: Using snowflake connection "model.media_analytics.dim_creatives"
+[0m17:53:53.832559 [debug] [Thread-6 (]: On model.media_analytics.dim_campaigns: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.dim_campaigns"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.dim_campaigns
+         as
+        (
+
+select
+    campaign_id,
+    campaign_name,
+    channel,
+    objective,
+    daily_budget,
+    total_budget,
+    start_date,
+    end_date,
+    status,
+    datediff('day', start_date, end_date) as flight_duration_days,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_campaigns
+        );
+[0m17:53:53.833674 [debug] [Thread-8 (]: On model.media_analytics.dim_creatives: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.dim_creatives"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.dim_creatives
+         as
+        (
+
+select
+    cr.creative_id,
+    cr.campaign_id,
+    cr.creative_name,
+    cr.format,
+    cr.size,
+    cr.cta_type,
+    cr.platform,
+    cr.language,
+    ca.channel,
+    ca.objective,
+    ca.campaign_name,
+    cr.created_at
+from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_creatives cr
+left join DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_campaigns ca
+    on cr.campaign_id = ca.campaign_id
+        );
+[0m17:53:53.835046 [debug] [Thread-6 (]: Opening a new connection, currently in state init
+[0m17:53:53.836439 [debug] [Thread-8 (]: Opening a new connection, currently in state init
+[0m17:53:54.830570 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.092 seconds
+[0m17:53:54.831565 [debug] [Thread-9 (]: SQL status: SUCCESS 1 in 1.106 seconds
+[0m17:53:54.835316 [info ] [Thread-2 (]: 8 of 13 OK created sql view model ANALYTICS_DEV.int_creative_engagement ........ [[32mSUCCESS 1[0m in 1.21s]
+[0m17:53:54.836362 [debug] [Thread-7 (]: SQL status: SUCCESS 1 in 1.083 seconds
+[0m17:53:54.839808 [info ] [Thread-9 (]: 7 of 13 OK created sql view model ANALYTICS_DEV.int_creative_spend ............. [[32mSUCCESS 1[0m in 1.22s]
+[0m17:53:54.840796 [debug] [Thread-2 (]: Finished running node model.media_analytics.int_creative_engagement
+[0m17:53:54.844070 [info ] [Thread-7 (]: 9 of 13 OK created sql view model ANALYTICS_DEV.int_creative_conversions ....... [[32mSUCCESS 1[0m in 1.22s]
+[0m17:53:54.845043 [debug] [Thread-9 (]: Finished running node model.media_analytics.int_creative_spend
+[0m17:53:54.846522 [debug] [Thread-7 (]: Finished running node model.media_analytics.int_creative_conversions
+[0m17:53:54.848144 [debug] [Thread-5 (]: Began running node model.media_analytics.fct_creative_performance
+[0m17:53:54.849118 [info ] [Thread-5 (]: 12 of 13 START sql table model ANALYTICS_DEV.fct_creative_performance .......... [RUN]
+[0m17:53:54.849808 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_creatives, now model.media_analytics.fct_creative_performance)
+[0m17:53:54.850371 [debug] [Thread-5 (]: Began compiling node model.media_analytics.fct_creative_performance
+[0m17:53:54.862454 [debug] [Thread-5 (]: Writing injected SQL for node "model.media_analytics.fct_creative_performance"
+[0m17:53:54.863326 [debug] [Thread-5 (]: Began executing node model.media_analytics.fct_creative_performance
+[0m17:53:54.875606 [debug] [Thread-5 (]: Writing runtime sql for node "model.media_analytics.fct_creative_performance"
+[0m17:53:54.879338 [debug] [Thread-5 (]: Using snowflake connection "model.media_analytics.fct_creative_performance"
+[0m17:53:54.880207 [debug] [Thread-5 (]: On model.media_analytics.fct_creative_performance: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.fct_creative_performance"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.fct_creative_performance
+         as
+        (
+
+with engagement as (
+    select
+        creative_id,
+        campaign_id,
+        impression_date as metric_date,
+        total_impressions,
+        total_clicks,
+        total_video_views,
+        total_video_completions,
+        ctr,
+        video_completion_rate
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_engagement
+),
+
+spend as (
+    select
+        creative_id,
+        campaign_id,
+        spend_date as metric_date,
+        total_spend
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_spend
+),
+
+conversions as (
+    select
+        creative_id,
+        campaign_id,
+        conversion_date as metric_date,
+        sum(total_conversions) as total_conversions,
+        sum(total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_conversions
+    group by 1, 2, 3
+)
+
+select
+    e.creative_id,
+    e.campaign_id,
+    e.metric_date,
+    -- Engagement
+    e.total_impressions,
+    e.total_clicks,
+    e.total_video_views,
+    e.total_video_completions,
+    e.ctr,
+    e.video_completion_rate,
+    -- Spend
+    coalesce(s.total_spend, 0) as total_spend,
+    -- Conversions & Revenue
+    coalesce(c.total_conversions, 0) as total_conversions,
+    coalesce(c.total_revenue, 0) as total_revenue,
+    -- Derived KPIs
+    round(coalesce(s.total_spend, 0) * 1000.0 / nullif(e.total_impressions, 0), 2) as cpm,
+    round(coalesce(s.total_spend, 0) / nullif(e.total_clicks, 0), 2) as cpc,
+    round(coalesce(s.total_spend, 0) / nullif(c.total_conversions, 0), 2) as cpa,
+    round(coalesce(c.total_revenue, 0) / nullif(s.total_spend, 0), 4) as roas
+from engagement e
+left join spend s
+    on e.creative_id = s.creative_id
+    and e.campaign_id = s.campaign_id
+    and e.metric_date = s.metric_date
+left join conversions c
+    on e.creative_id = c.creative_id
+    and e.campaign_id = c.campaign_id
+    and e.metric_date = c.metric_date
+        );
+[0m17:53:54.880974 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m17:53:55.451534 [debug] [Thread-6 (]: SQL status: SUCCESS 1 in 1.616 seconds
+[0m17:53:55.455398 [info ] [Thread-6 (]: 10 of 13 OK created sql table model ANALYTICS_DEV.dim_campaigns ................ [[32mSUCCESS 1[0m in 1.74s]
+[0m17:53:55.456422 [debug] [Thread-6 (]: Finished running node model.media_analytics.dim_campaigns
+[0m17:53:55.653090 [debug] [Thread-8 (]: SQL status: SUCCESS 1 in 1.817 seconds
+[0m17:53:55.656680 [info ] [Thread-8 (]: 11 of 13 OK created sql table model ANALYTICS_DEV.dim_creatives ................ [[32mSUCCESS 1[0m in 1.94s]
+[0m17:53:55.657624 [debug] [Thread-8 (]: Finished running node model.media_analytics.dim_creatives
+[0m17:53:57.522095 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 2.641 seconds
+[0m17:53:57.525625 [info ] [Thread-5 (]: 12 of 13 OK created sql table model ANALYTICS_DEV.fct_creative_performance ..... [[32mSUCCESS 1[0m in 2.68s]
+[0m17:53:57.526548 [debug] [Thread-5 (]: Finished running node model.media_analytics.fct_creative_performance
+[0m17:53:57.528236 [debug] [Thread-4 (]: Began running node model.media_analytics.rpt_creative_roas
+[0m17:53:57.529636 [info ] [Thread-4 (]: 13 of 13 START sql table model ANALYTICS_DEV.rpt_creative_roas ................. [RUN]
+[0m17:53:57.530374 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_conversions, now model.media_analytics.rpt_creative_roas)
+[0m17:53:57.530936 [debug] [Thread-4 (]: Began compiling node model.media_analytics.rpt_creative_roas
+[0m17:53:57.543043 [debug] [Thread-4 (]: Writing injected SQL for node "model.media_analytics.rpt_creative_roas"
+[0m17:53:57.543943 [debug] [Thread-4 (]: Began executing node model.media_analytics.rpt_creative_roas
+[0m17:53:57.554965 [debug] [Thread-4 (]: Writing runtime sql for node "model.media_analytics.rpt_creative_roas"
+[0m17:53:57.558173 [debug] [Thread-4 (]: Using snowflake connection "model.media_analytics.rpt_creative_roas"
+[0m17:53:57.559105 [debug] [Thread-4 (]: On model.media_analytics.rpt_creative_roas: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.rpt_creative_roas"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.rpt_creative_roas
+         as
+        (
+
+with performance as (
+    select
+        f.creative_id,
+        f.campaign_id,
+        d.format,
+        d.size,
+        d.cta_type,
+        d.platform,
+        d.channel,
+        sum(f.total_impressions) as total_impressions,
+        sum(f.total_clicks) as total_clicks,
+        sum(f.total_spend) as total_spend,
+        sum(f.total_conversions) as total_conversions,
+        sum(f.total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.fct_creative_performance f
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.dim_creatives d
+        on f.creative_id = d.creative_id
+    group by 1, 2, 3, 4, 5, 6, 7
+)
+
+select
+    creative_id,
+    campaign_id,
+    format,
+    size,
+    cta_type,
+    platform,
+    channel,
+    total_impressions,
+    total_clicks,
+    total_spend,
+    total_conversions,
+    total_revenue,
+    -- KPIs
+    round(total_clicks * 100.0 / nullif(total_impressions, 0), 4) as ctr_pct,
+    round(total_spend * 1000.0 / nullif(total_impressions, 0), 2) as cpm,
+    round(total_spend / nullif(total_clicks, 0), 2) as cpc,
+    round(total_spend / nullif(total_conversions, 0), 2) as cpa,
+    round(total_revenue / nullif(total_spend, 0), 4) as roas,
+    -- Performance tier
+    case
+        when total_revenue / nullif(total_spend, 0) >= 5 then 'top_performer'
+        when total_revenue / nullif(total_spend, 0) >= 2 then 'profitable'
+        when total_revenue / nullif(total_spend, 0) >= 1 then 'break_even'
+        else 'underperforming'
+    end as performance_tier
+from performance
+where total_spend > 0
+        );
+[0m17:53:57.559862 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m17:53:59.184103 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 1.624 seconds
+[0m17:53:59.189943 [info ] [Thread-4 (]: 13 of 13 OK created sql table model ANALYTICS_DEV.rpt_creative_roas ............ [[32mSUCCESS 1[0m in 1.66s]
+[0m17:53:59.190874 [debug] [Thread-4 (]: Finished running node model.media_analytics.rpt_creative_roas
+[0m17:53:59.195889 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m17:53:59.196941 [debug] [Dummy-1   ]: Connection 'model.media_analytics.stg_campaigns' was properly closed.
+[0m17:53:59.197824 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_engagement' was properly closed.
+[0m17:53:59.198466 [debug] [Dummy-1   ]: Connection 'model.media_analytics.rpt_creative_roas' was properly closed.
+[0m17:53:59.198969 [debug] [Dummy-1   ]: Connection 'model.media_analytics.fct_creative_performance' was properly closed.
+[0m17:53:59.199418 [debug] [Dummy-1   ]: Connection 'model.media_analytics.dim_campaigns' was properly closed.
+[0m17:53:59.199863 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_conversions' was properly closed.
+[0m17:53:59.200320 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_spend' was properly closed.
+[0m17:53:59.200778 [debug] [Dummy-1   ]: Connection 'model.media_analytics.dim_creatives' was properly closed.
+[0m17:53:59.201586 [info ] [Dummy-1   ]: 
+[0m17:53:59.202242 [info ] [Dummy-1   ]: Finished running 4 table models, 9 view models in 0 hours 0 minutes and 8.85 seconds (8.85s).
+[0m17:53:59.205314 [debug] [Dummy-1   ]: Command end result
+[0m17:53:59.243376 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m17:53:59.246240 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m17:53:59.254882 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m17:53:59.255600 [info ] [Dummy-1   ]: 
+[0m17:53:59.256435 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m17:53:59.257079 [info ] [Dummy-1   ]: 
+[0m17:53:59.257719 [info ] [Dummy-1   ]: Done. PASS=13 WARN=0 ERROR=0 SKIP=0 TOTAL=13
+[0m17:53:59.259696 [debug] [Dummy-1   ]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 12.366212, "process_in_blocks": "0", "process_kernel_time": 1.05, "process_mem_max_rss": "541892", "process_out_blocks": "0", "process_user_time": 8.5}
+[0m17:53:59.260410 [debug] [Dummy-1   ]: Command `cli run` succeeded at 17:53:59.260109 after 12.37 seconds
+[0m17:53:59.260985 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 18:43:44.217470 | c7485f49-d673-43e4-9dbf-e206969d1ae0 ==============================
+[0m18:43:44.217470 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m18:43:44.218742 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'fail_fast': 'False', 'log_path': '/tmp/dbt/logs', 'profiles_dir': '/tmp/dbt/', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'introspect': 'True', 'invocation_command': 'dbt ', 'target_path': '/tmp/dbt/target/', 'log_format': 'default', 'send_anonymous_usage_stats': 'False'}
+[0m18:43:44.608195 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m18:43:44.682321 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m18:43:45.097915 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m18:43:45.098796 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m18:43:45.325146 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m18:43:45.328979 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m18:43:45.390528 [info ] [Dummy-1   ]: Found 13 models, 24 data tests, 6 sources, 474 macros
+[0m18:43:45.394660 [info ] [Dummy-1   ]: 
+[0m18:43:45.395417 [info ] [Dummy-1   ]: Concurrency: 8 threads (target='dev')
+[0m18:43:45.396032 [info ] [Dummy-1   ]: 
+[0m18:43:45.396929 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m18:43:45.405655 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SAMPLE_MEDIA_DB'
+[0m18:43:45.557952 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB"
+[0m18:43:45.558988 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB"} */
+show terse schemas in database DBT_SAMPLE_MEDIA_DB
+    limit 10000
+[0m18:43:45.559596 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m18:43:48.164549 [debug] [ThreadPool]: SQL status: SUCCESS 5 in 2.605 seconds
+[0m18:43:48.169866 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB, now list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV)
+[0m18:43:48.193145 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"
+[0m18:43:48.193828 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m18:43:48.194344 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m18:43:49.093856 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.899 seconds
+[0m18:43:49.100034 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"
+[0m18:43:49.100698 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"} */
+show objects in DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV
+    limit 10000
+    
+;
+[0m18:43:49.320877 [debug] [ThreadPool]: SQL status: SUCCESS 13 in 0.219 seconds
+[0m18:43:49.324136 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"
+[0m18:43:49.324760 [debug] [ThreadPool]: On list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "connection_name": "list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m18:43:49.512163 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.187 seconds
+[0m18:43:49.527827 [debug] [Thread-2 (]: Began running node model.media_analytics.stg_ad_spend
+[0m18:43:49.528865 [debug] [Thread-3 (]: Began running node model.media_analytics.stg_campaigns
+[0m18:43:49.529723 [debug] [Thread-4 (]: Began running node model.media_analytics.stg_conversions
+[0m18:43:49.530621 [debug] [Thread-5 (]: Began running node model.media_analytics.stg_creatives
+[0m18:43:49.531492 [debug] [Thread-6 (]: Began running node model.media_analytics.stg_impressions
+[0m18:43:49.532294 [debug] [Thread-7 (]: Began running node model.media_analytics.stg_revenue
+[0m18:43:49.533430 [info ] [Thread-2 (]: 1 of 13 START sql view model ANALYTICS_DEV.stg_ad_spend ........................ [RUN]
+[0m18:43:49.534650 [info ] [Thread-3 (]: 2 of 13 START sql view model ANALYTICS_DEV.stg_campaigns ....................... [RUN]
+[0m18:43:49.535734 [info ] [Thread-4 (]: 3 of 13 START sql view model ANALYTICS_DEV.stg_conversions ..................... [RUN]
+[0m18:43:49.536732 [info ] [Thread-5 (]: 4 of 13 START sql view model ANALYTICS_DEV.stg_creatives ....................... [RUN]
+[0m18:43:49.537743 [info ] [Thread-6 (]: 5 of 13 START sql view model ANALYTICS_DEV.stg_impressions ..................... [RUN]
+[0m18:43:49.538851 [info ] [Thread-7 (]: 6 of 13 START sql view model ANALYTICS_DEV.stg_revenue ......................... [RUN]
+[0m18:43:49.539744 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_DBT_SAMPLE_MEDIA_DB_ANALYTICS_DEV, now model.media_analytics.stg_ad_spend)
+[0m18:43:49.540574 [debug] [Thread-3 (]: Acquiring new snowflake connection 'model.media_analytics.stg_campaigns'
+[0m18:43:49.541368 [debug] [Thread-4 (]: Acquiring new snowflake connection 'model.media_analytics.stg_conversions'
+[0m18:43:49.542140 [debug] [Thread-5 (]: Acquiring new snowflake connection 'model.media_analytics.stg_creatives'
+[0m18:43:49.542906 [debug] [Thread-6 (]: Acquiring new snowflake connection 'model.media_analytics.stg_impressions'
+[0m18:43:49.543678 [debug] [Thread-7 (]: Acquiring new snowflake connection 'model.media_analytics.stg_revenue'
+[0m18:43:49.544318 [debug] [Thread-2 (]: Began compiling node model.media_analytics.stg_ad_spend
+[0m18:43:49.544905 [debug] [Thread-3 (]: Began compiling node model.media_analytics.stg_campaigns
+[0m18:43:49.545510 [debug] [Thread-4 (]: Began compiling node model.media_analytics.stg_conversions
+[0m18:43:49.546085 [debug] [Thread-5 (]: Began compiling node model.media_analytics.stg_creatives
+[0m18:43:49.546646 [debug] [Thread-6 (]: Began compiling node model.media_analytics.stg_impressions
+[0m18:43:49.547217 [debug] [Thread-7 (]: Began compiling node model.media_analytics.stg_revenue
+[0m18:43:49.567023 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.stg_ad_spend"
+[0m18:43:49.579276 [debug] [Thread-3 (]: Writing injected SQL for node "model.media_analytics.stg_campaigns"
+[0m18:43:49.592959 [debug] [Thread-4 (]: Writing injected SQL for node "model.media_analytics.stg_conversions"
+[0m18:43:49.604996 [debug] [Thread-5 (]: Writing injected SQL for node "model.media_analytics.stg_creatives"
+[0m18:43:49.617140 [debug] [Thread-6 (]: Writing injected SQL for node "model.media_analytics.stg_impressions"
+[0m18:43:49.630987 [debug] [Thread-7 (]: Writing injected SQL for node "model.media_analytics.stg_revenue"
+[0m18:43:49.632400 [debug] [Thread-2 (]: Began executing node model.media_analytics.stg_ad_spend
+[0m18:43:49.633209 [debug] [Thread-3 (]: Began executing node model.media_analytics.stg_campaigns
+[0m18:43:49.634360 [debug] [Thread-4 (]: Began executing node model.media_analytics.stg_conversions
+[0m18:43:49.635200 [debug] [Thread-5 (]: Began executing node model.media_analytics.stg_creatives
+[0m18:43:49.636028 [debug] [Thread-6 (]: Began executing node model.media_analytics.stg_impressions
+[0m18:43:49.647478 [debug] [Thread-7 (]: Began executing node model.media_analytics.stg_revenue
+[0m18:43:49.735415 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.stg_ad_spend"
+[0m18:43:49.734852 [debug] [Thread-3 (]: Writing runtime sql for node "model.media_analytics.stg_campaigns"
+[0m18:43:49.747165 [debug] [Thread-4 (]: Writing runtime sql for node "model.media_analytics.stg_conversions"
+[0m18:43:49.760218 [debug] [Thread-5 (]: Writing runtime sql for node "model.media_analytics.stg_creatives"
+[0m18:43:49.771944 [debug] [Thread-6 (]: Writing runtime sql for node "model.media_analytics.stg_impressions"
+[0m18:43:49.784721 [debug] [Thread-7 (]: Writing runtime sql for node "model.media_analytics.stg_revenue"
+[0m18:43:49.786668 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.stg_ad_spend"
+[0m18:43:49.788740 [debug] [Thread-3 (]: Using snowflake connection "model.media_analytics.stg_campaigns"
+[0m18:43:49.790526 [debug] [Thread-4 (]: Using snowflake connection "model.media_analytics.stg_conversions"
+[0m18:43:49.791998 [debug] [Thread-5 (]: Using snowflake connection "model.media_analytics.stg_creatives"
+[0m18:43:49.793776 [debug] [Thread-6 (]: Using snowflake connection "model.media_analytics.stg_impressions"
+[0m18:43:49.794603 [debug] [Thread-2 (]: On model.media_analytics.stg_ad_spend: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_ad_spend"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_ad_spend
+  
+   as (
+    
+
+select
+    spend_id,
+    campaign_id,
+    creative_id,
+    spend_date,
+    spend_amount,
+    currency,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_spend
+where spend_amount > 0
+  );
+[0m18:43:49.795849 [debug] [Thread-7 (]: Using snowflake connection "model.media_analytics.stg_revenue"
+[0m18:43:49.796532 [debug] [Thread-3 (]: On model.media_analytics.stg_campaigns: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_campaigns"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_campaigns
+  
+   as (
+    
+
+select
+    campaign_id,
+    campaign_name,
+    lower(channel) as channel,
+    lower(objective) as objective,
+    daily_budget,
+    total_budget,
+    start_date,
+    end_date,
+    lower(status) as status,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_campaigns
+  );
+[0m18:43:49.797265 [debug] [Thread-4 (]: On model.media_analytics.stg_conversions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_conversions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_conversions
+  
+   as (
+    
+
+select
+    conversion_id,
+    creative_id,
+    campaign_id,
+    conversion_date,
+    lower(conversion_type) as conversion_type,
+    lower(attribution_type) as attribution_type,
+    attribution_window_days,
+    quantity,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.conversions
+  );
+[0m18:43:49.797973 [debug] [Thread-5 (]: On model.media_analytics.stg_creatives: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_creatives"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_creatives
+  
+   as (
+    
+
+select
+    creative_id,
+    campaign_id,
+    creative_name,
+    lower(format) as format,
+    size,
+    lower(cta_type) as cta_type,
+    lower(platform) as platform,
+    lower(language) as language,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_creatives
+  );
+[0m18:43:49.798812 [debug] [Thread-6 (]: On model.media_analytics.stg_impressions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_impressions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_impressions
+  
+   as (
+    
+
+select
+    impression_id,
+    creative_id,
+    campaign_id,
+    impression_date,
+    impressions,
+    clicks,
+    video_views,
+    video_completions,
+    lower(platform) as platform
+from DBT_SAMPLE_MEDIA_DB.RAW.ad_impressions
+where impressions > 0
+  );
+[0m18:43:49.799502 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m18:43:49.800148 [debug] [Thread-7 (]: On model.media_analytics.stg_revenue: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.stg_revenue"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_revenue
+  
+   as (
+    
+
+select
+    revenue_id,
+    conversion_id,
+    creative_id,
+    campaign_id,
+    revenue_date,
+    revenue_amount,
+    currency
+from DBT_SAMPLE_MEDIA_DB.RAW.revenue
+where revenue_amount > 0
+  );
+[0m18:43:49.800774 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m18:43:49.801432 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m18:43:49.802020 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m18:43:49.802585 [debug] [Thread-6 (]: Opening a new connection, currently in state init
+[0m18:43:49.803435 [debug] [Thread-7 (]: Opening a new connection, currently in state init
+[0m18:43:51.137695 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 1.336 seconds
+[0m18:43:51.175435 [info ] [Thread-4 (]: 3 of 13 OK created sql view model ANALYTICS_DEV.stg_conversions ................ [[32mSUCCESS 1[0m in 1.63s]
+[0m18:43:51.176485 [debug] [Thread-4 (]: Finished running node model.media_analytics.stg_conversions
+[0m18:43:51.302819 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 1.501 seconds
+[0m18:43:51.307069 [info ] [Thread-5 (]: 4 of 13 OK created sql view model ANALYTICS_DEV.stg_creatives .................. [[32mSUCCESS 1[0m in 1.76s]
+[0m18:43:51.308059 [debug] [Thread-5 (]: Finished running node model.media_analytics.stg_creatives
+[0m18:43:51.320165 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.520 seconds
+[0m18:43:51.321320 [debug] [Thread-6 (]: SQL status: SUCCESS 1 in 1.519 seconds
+[0m18:43:51.325427 [info ] [Thread-2 (]: 1 of 13 OK created sql view model ANALYTICS_DEV.stg_ad_spend ................... [[32mSUCCESS 1[0m in 1.79s]
+[0m18:43:51.326642 [debug] [Thread-7 (]: SQL status: SUCCESS 1 in 1.523 seconds
+[0m18:43:51.335472 [info ] [Thread-6 (]: 5 of 13 OK created sql view model ANALYTICS_DEV.stg_impressions ................ [[32mSUCCESS 1[0m in 1.79s]
+[0m18:43:51.336736 [debug] [Thread-2 (]: Finished running node model.media_analytics.stg_ad_spend
+[0m18:43:51.341386 [info ] [Thread-7 (]: 6 of 13 OK created sql view model ANALYTICS_DEV.stg_revenue .................... [[32mSUCCESS 1[0m in 1.80s]
+[0m18:43:51.342485 [debug] [Thread-6 (]: Finished running node model.media_analytics.stg_impressions
+[0m18:43:51.344462 [debug] [Thread-9 (]: Began running node model.media_analytics.int_creative_spend
+[0m18:43:51.345424 [debug] [Thread-7 (]: Finished running node model.media_analytics.stg_revenue
+[0m18:43:51.347052 [debug] [Thread-4 (]: Began running node model.media_analytics.int_creative_engagement
+[0m18:43:51.348142 [info ] [Thread-9 (]: 7 of 13 START sql view model ANALYTICS_DEV.int_creative_spend .................. [RUN]
+[0m18:43:51.349966 [debug] [Thread-2 (]: Began running node model.media_analytics.int_creative_conversions
+[0m18:43:51.351032 [info ] [Thread-4 (]: 8 of 13 START sql view model ANALYTICS_DEV.int_creative_engagement ............. [RUN]
+[0m18:43:51.352034 [debug] [Thread-9 (]: Acquiring new snowflake connection 'model.media_analytics.int_creative_spend'
+[0m18:43:51.353052 [info ] [Thread-2 (]: 9 of 13 START sql view model ANALYTICS_DEV.int_creative_conversions ............ [RUN]
+[0m18:43:51.353908 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_conversions, now model.media_analytics.int_creative_engagement)
+[0m18:43:51.354594 [debug] [Thread-9 (]: Began compiling node model.media_analytics.int_creative_spend
+[0m18:43:51.355263 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_ad_spend, now model.media_analytics.int_creative_conversions)
+[0m18:43:51.355894 [debug] [Thread-4 (]: Began compiling node model.media_analytics.int_creative_engagement
+[0m18:43:51.369902 [debug] [Thread-9 (]: Writing injected SQL for node "model.media_analytics.int_creative_spend"
+[0m18:43:51.370640 [debug] [Thread-2 (]: Began compiling node model.media_analytics.int_creative_conversions
+[0m18:43:51.519014 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 1.718 seconds
+[0m18:43:51.529305 [debug] [Thread-4 (]: Writing injected SQL for node "model.media_analytics.int_creative_engagement"
+[0m18:43:51.541890 [debug] [Thread-2 (]: Writing injected SQL for node "model.media_analytics.int_creative_conversions"
+[0m18:43:51.542709 [debug] [Thread-9 (]: Began executing node model.media_analytics.int_creative_spend
+[0m18:43:51.546619 [info ] [Thread-3 (]: 2 of 13 OK created sql view model ANALYTICS_DEV.stg_campaigns .................. [[32mSUCCESS 1[0m in 2.01s]
+[0m18:43:51.547884 [debug] [Thread-4 (]: Began executing node model.media_analytics.int_creative_engagement
+[0m18:43:51.561776 [debug] [Thread-9 (]: Writing runtime sql for node "model.media_analytics.int_creative_spend"
+[0m18:43:51.562421 [debug] [Thread-2 (]: Began executing node model.media_analytics.int_creative_conversions
+[0m18:43:51.563311 [debug] [Thread-3 (]: Finished running node model.media_analytics.stg_campaigns
+[0m18:43:51.575115 [debug] [Thread-4 (]: Writing runtime sql for node "model.media_analytics.int_creative_engagement"
+[0m18:43:51.589128 [debug] [Thread-2 (]: Writing runtime sql for node "model.media_analytics.int_creative_conversions"
+[0m18:43:51.590580 [debug] [Thread-9 (]: Using snowflake connection "model.media_analytics.int_creative_spend"
+[0m18:43:51.592462 [debug] [Thread-6 (]: Began running node model.media_analytics.dim_campaigns
+[0m18:43:51.593266 [debug] [Thread-5 (]: Began running node model.media_analytics.dim_creatives
+[0m18:43:51.594818 [debug] [Thread-9 (]: On model.media_analytics.int_creative_spend: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_spend"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_spend
+  
+   as (
+    
+
+with daily_spend as (
+    select
+        creative_id,
+        campaign_id,
+        spend_date,
+        sum(spend_amount) as total_spend
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_ad_spend
+    group by 1, 2, 3
+)
+
+select
+    creative_id,
+    campaign_id,
+    spend_date,
+    total_spend
+from daily_spend
+  );
+[0m18:43:51.597018 [debug] [Thread-4 (]: Using snowflake connection "model.media_analytics.int_creative_engagement"
+[0m18:43:51.599182 [debug] [Thread-2 (]: Using snowflake connection "model.media_analytics.int_creative_conversions"
+[0m18:43:51.600282 [info ] [Thread-6 (]: 10 of 13 START sql table model ANALYTICS_DEV.dim_campaigns ..................... [RUN]
+[0m18:43:51.601317 [info ] [Thread-5 (]: 11 of 13 START sql table model ANALYTICS_DEV.dim_creatives ..................... [RUN]
+[0m18:43:51.602022 [debug] [Thread-9 (]: Opening a new connection, currently in state init
+[0m18:43:51.602760 [debug] [Thread-4 (]: On model.media_analytics.int_creative_engagement: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_engagement"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_engagement
+  
+   as (
+    
+
+with impressions as (
+    select
+        creative_id,
+        campaign_id,
+        impression_date,
+        sum(impressions) as total_impressions,
+        sum(clicks) as total_clicks,
+        sum(video_views) as total_video_views,
+        sum(video_completions) as total_video_completions
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_impressions
+    group by 1, 2, 3
+)
+
+select
+    i.creative_id,
+    i.campaign_id,
+    i.impression_date,
+    i.total_impressions,
+    i.total_clicks,
+    i.total_video_views,
+    i.total_video_completions,
+    round(i.total_clicks * 100.0 / nullif(i.total_impressions, 0), 4) as ctr,
+    round(i.total_video_completions * 100.0 / nullif(i.total_video_views, 0), 2) as video_completion_rate
+from impressions i
+  );
+[0m18:43:51.603555 [debug] [Thread-2 (]: On model.media_analytics.int_creative_conversions: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.int_creative_conversions"} */
+create or replace   view DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_conversions
+  
+   as (
+    
+
+with conversions as (
+    select
+        c.creative_id,
+        c.campaign_id,
+        c.conversion_date,
+        c.conversion_type,
+        c.attribution_type,
+        c.attribution_window_days,
+        sum(c.quantity) as total_conversions,
+        sum(r.revenue_amount) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_conversions c
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_revenue r
+        on c.conversion_id = r.conversion_id
+    where c.attribution_type = 'last_touch'
+    group by 1, 2, 3, 4, 5, 6
+)
+
+select
+    creative_id,
+    campaign_id,
+    conversion_date,
+    conversion_type,
+    attribution_type,
+    attribution_window_days,
+    total_conversions,
+    coalesce(total_revenue, 0) as total_revenue
+from conversions
+  );
+[0m18:43:51.604364 [debug] [Thread-6 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_impressions, now model.media_analytics.dim_campaigns)
+[0m18:43:51.605043 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_creatives, now model.media_analytics.dim_creatives)
+[0m18:43:51.605945 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m18:43:51.606629 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m18:43:51.607389 [debug] [Thread-6 (]: Began compiling node model.media_analytics.dim_campaigns
+[0m18:43:51.608063 [debug] [Thread-5 (]: Began compiling node model.media_analytics.dim_creatives
+[0m18:43:51.620439 [debug] [Thread-6 (]: Writing injected SQL for node "model.media_analytics.dim_campaigns"
+[0m18:43:51.634506 [debug] [Thread-5 (]: Writing injected SQL for node "model.media_analytics.dim_creatives"
+[0m18:43:51.635623 [debug] [Thread-6 (]: Began executing node model.media_analytics.dim_campaigns
+[0m18:43:51.642115 [debug] [Thread-5 (]: Began executing node model.media_analytics.dim_creatives
+[0m18:43:51.678949 [debug] [Thread-6 (]: Writing runtime sql for node "model.media_analytics.dim_campaigns"
+[0m18:43:51.690696 [debug] [Thread-5 (]: Writing runtime sql for node "model.media_analytics.dim_creatives"
+[0m18:43:51.693749 [debug] [Thread-6 (]: Using snowflake connection "model.media_analytics.dim_campaigns"
+[0m18:43:51.695818 [debug] [Thread-5 (]: Using snowflake connection "model.media_analytics.dim_creatives"
+[0m18:43:51.696546 [debug] [Thread-6 (]: On model.media_analytics.dim_campaigns: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.dim_campaigns"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.dim_campaigns
+         as
+        (
+
+select
+    campaign_id,
+    campaign_name,
+    channel,
+    objective,
+    daily_budget,
+    total_budget,
+    start_date,
+    end_date,
+    status,
+    datediff('day', start_date, end_date) as flight_duration_days,
+    created_at
+from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_campaigns
+        );
+[0m18:43:51.697518 [debug] [Thread-5 (]: On model.media_analytics.dim_creatives: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.dim_creatives"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.dim_creatives
+         as
+        (
+
+select
+    cr.creative_id,
+    cr.campaign_id,
+    cr.creative_name,
+    cr.format,
+    cr.size,
+    cr.cta_type,
+    cr.platform,
+    cr.language,
+    ca.channel,
+    ca.objective,
+    ca.campaign_name,
+    cr.created_at
+from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_creatives cr
+left join DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.stg_campaigns ca
+    on cr.campaign_id = ca.campaign_id
+        );
+[0m18:43:51.699279 [debug] [Thread-6 (]: Opening a new connection, currently in state init
+[0m18:43:51.700941 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m18:43:53.074273 [debug] [Thread-9 (]: SQL status: SUCCESS 1 in 1.472 seconds
+[0m18:43:53.078551 [info ] [Thread-9 (]: 7 of 13 OK created sql view model ANALYTICS_DEV.int_creative_spend ............. [[32mSUCCESS 1[0m in 1.73s]
+[0m18:43:53.079569 [debug] [Thread-9 (]: Finished running node model.media_analytics.int_creative_spend
+[0m18:43:53.091565 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.485 seconds
+[0m18:43:53.095782 [info ] [Thread-2 (]: 9 of 13 OK created sql view model ANALYTICS_DEV.int_creative_conversions ....... [[32mSUCCESS 1[0m in 1.74s]
+[0m18:43:53.096825 [debug] [Thread-2 (]: Finished running node model.media_analytics.int_creative_conversions
+[0m18:43:53.191350 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 1.585 seconds
+[0m18:43:53.195342 [info ] [Thread-4 (]: 8 of 13 OK created sql view model ANALYTICS_DEV.int_creative_engagement ........ [[32mSUCCESS 1[0m in 1.84s]
+[0m18:43:53.196311 [debug] [Thread-4 (]: Finished running node model.media_analytics.int_creative_engagement
+[0m18:43:53.197812 [debug] [Thread-8 (]: Began running node model.media_analytics.fct_creative_performance
+[0m18:43:53.198975 [info ] [Thread-8 (]: 12 of 13 START sql table model ANALYTICS_DEV.fct_creative_performance .......... [RUN]
+[0m18:43:53.199867 [debug] [Thread-8 (]: Acquiring new snowflake connection 'model.media_analytics.fct_creative_performance'
+[0m18:43:53.200517 [debug] [Thread-8 (]: Began compiling node model.media_analytics.fct_creative_performance
+[0m18:43:53.213589 [debug] [Thread-8 (]: Writing injected SQL for node "model.media_analytics.fct_creative_performance"
+[0m18:43:53.214550 [debug] [Thread-8 (]: Began executing node model.media_analytics.fct_creative_performance
+[0m18:43:53.227851 [debug] [Thread-8 (]: Writing runtime sql for node "model.media_analytics.fct_creative_performance"
+[0m18:43:53.231945 [debug] [Thread-8 (]: Using snowflake connection "model.media_analytics.fct_creative_performance"
+[0m18:43:53.232974 [debug] [Thread-8 (]: On model.media_analytics.fct_creative_performance: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.fct_creative_performance"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.fct_creative_performance
+         as
+        (
+
+with engagement as (
+    select
+        creative_id,
+        campaign_id,
+        impression_date as metric_date,
+        total_impressions,
+        total_clicks,
+        total_video_views,
+        total_video_completions,
+        ctr,
+        video_completion_rate
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_engagement
+),
+
+spend as (
+    select
+        creative_id,
+        campaign_id,
+        spend_date as metric_date,
+        total_spend
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_spend
+),
+
+conversions as (
+    select
+        creative_id,
+        campaign_id,
+        conversion_date as metric_date,
+        sum(total_conversions) as total_conversions,
+        sum(total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.int_creative_conversions
+    group by 1, 2, 3
+)
+
+select
+    e.creative_id,
+    e.campaign_id,
+    e.metric_date,
+    -- Engagement
+    e.total_impressions,
+    e.total_clicks,
+    e.total_video_views,
+    e.total_video_completions,
+    e.ctr,
+    e.video_completion_rate,
+    -- Spend
+    coalesce(s.total_spend, 0) as total_spend,
+    -- Conversions & Revenue
+    coalesce(c.total_conversions, 0) as total_conversions,
+    coalesce(c.total_revenue, 0) as total_revenue,
+    -- Derived KPIs
+    round(coalesce(s.total_spend, 0) * 1000.0 / nullif(e.total_impressions, 0), 2) as cpm,
+    round(coalesce(s.total_spend, 0) / nullif(e.total_clicks, 0), 2) as cpc,
+    round(coalesce(s.total_spend, 0) / nullif(c.total_conversions, 0), 2) as cpa,
+    round(coalesce(c.total_revenue, 0) / nullif(s.total_spend, 0), 4) as roas
+from engagement e
+left join spend s
+    on e.creative_id = s.creative_id
+    and e.campaign_id = s.campaign_id
+    and e.metric_date = s.metric_date
+left join conversions c
+    on e.creative_id = c.creative_id
+    and e.campaign_id = c.campaign_id
+    and e.metric_date = c.metric_date
+        );
+[0m18:43:53.233819 [debug] [Thread-8 (]: Opening a new connection, currently in state init
+[0m18:43:53.991189 [debug] [Thread-6 (]: SQL status: SUCCESS 1 in 2.292 seconds
+[0m18:43:53.995447 [info ] [Thread-6 (]: 10 of 13 OK created sql table model ANALYTICS_DEV.dim_campaigns ................ [[32mSUCCESS 1[0m in 2.39s]
+[0m18:43:53.996429 [debug] [Thread-6 (]: Finished running node model.media_analytics.dim_campaigns
+[0m18:43:54.025720 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 2.325 seconds
+[0m18:43:54.029750 [info ] [Thread-5 (]: 11 of 13 OK created sql table model ANALYTICS_DEV.dim_creatives ................ [[32mSUCCESS 1[0m in 2.42s]
+[0m18:43:54.030722 [debug] [Thread-5 (]: Finished running node model.media_analytics.dim_creatives
+[0m18:43:56.198226 [debug] [Thread-8 (]: SQL status: SUCCESS 1 in 2.964 seconds
+[0m18:43:56.202369 [info ] [Thread-8 (]: 12 of 13 OK created sql table model ANALYTICS_DEV.fct_creative_performance ..... [[32mSUCCESS 1[0m in 3.00s]
+[0m18:43:56.203363 [debug] [Thread-8 (]: Finished running node model.media_analytics.fct_creative_performance
+[0m18:43:56.205948 [debug] [Thread-7 (]: Began running node model.media_analytics.rpt_creative_roas
+[0m18:43:56.207474 [info ] [Thread-7 (]: 13 of 13 START sql table model ANALYTICS_DEV.rpt_creative_roas ................. [RUN]
+[0m18:43:56.208374 [debug] [Thread-7 (]: Re-using an available connection from the pool (formerly model.media_analytics.stg_revenue, now model.media_analytics.rpt_creative_roas)
+[0m18:43:56.209054 [debug] [Thread-7 (]: Began compiling node model.media_analytics.rpt_creative_roas
+[0m18:43:56.221504 [debug] [Thread-7 (]: Writing injected SQL for node "model.media_analytics.rpt_creative_roas"
+[0m18:43:56.222565 [debug] [Thread-7 (]: Began executing node model.media_analytics.rpt_creative_roas
+[0m18:43:56.234040 [debug] [Thread-7 (]: Writing runtime sql for node "model.media_analytics.rpt_creative_roas"
+[0m18:43:56.237395 [debug] [Thread-7 (]: Using snowflake connection "model.media_analytics.rpt_creative_roas"
+[0m18:43:56.238378 [debug] [Thread-7 (]: On model.media_analytics.rpt_creative_roas: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "media_analytics", "target_name": "dev", "node_id": "model.media_analytics.rpt_creative_roas"} */
+create or replace transient table DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.rpt_creative_roas
+         as
+        (
+
+with performance as (
+    select
+        f.creative_id,
+        f.campaign_id,
+        d.format,
+        d.size,
+        d.cta_type,
+        d.platform,
+        d.channel,
+        sum(f.total_impressions) as total_impressions,
+        sum(f.total_clicks) as total_clicks,
+        sum(f.total_spend) as total_spend,
+        sum(f.total_conversions) as total_conversions,
+        sum(f.total_revenue) as total_revenue
+    from DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.fct_creative_performance f
+    left join DBT_SAMPLE_MEDIA_DB.ANALYTICS_DEV.dim_creatives d
+        on f.creative_id = d.creative_id
+    group by 1, 2, 3, 4, 5, 6, 7
+)
+
+select
+    creative_id,
+    campaign_id,
+    format,
+    size,
+    cta_type,
+    platform,
+    channel,
+    total_impressions,
+    total_clicks,
+    total_spend,
+    total_conversions,
+    total_revenue,
+    -- KPIs
+    round(total_clicks * 100.0 / nullif(total_impressions, 0), 4) as ctr_pct,
+    round(total_spend * 1000.0 / nullif(total_impressions, 0), 2) as cpm,
+    round(total_spend / nullif(total_clicks, 0), 2) as cpc,
+    round(total_spend / nullif(total_conversions, 0), 2) as cpa,
+    round(total_revenue / nullif(total_spend, 0), 4) as roas,
+    -- Performance tier
+    case
+        when total_revenue / nullif(total_spend, 0) >= 5 then 'top_performer'
+        when total_revenue / nullif(total_spend, 0) >= 2 then 'profitable'
+        when total_revenue / nullif(total_spend, 0) >= 1 then 'break_even'
+        else 'underperforming'
+    end as performance_tier
+from performance
+where total_spend > 0
+        );
+[0m18:43:56.239218 [debug] [Thread-7 (]: Opening a new connection, currently in state init
+[0m18:43:59.260796 [debug] [Thread-7 (]: SQL status: SUCCESS 1 in 3.021 seconds
+[0m18:43:59.267085 [info ] [Thread-7 (]: 13 of 13 OK created sql table model ANALYTICS_DEV.rpt_creative_roas ............ [[32mSUCCESS 1[0m in 3.06s]
+[0m18:43:59.268079 [debug] [Thread-7 (]: Finished running node model.media_analytics.rpt_creative_roas
+[0m18:43:59.273063 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m18:43:59.274183 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_conversions' was properly closed.
+[0m18:43:59.275116 [debug] [Dummy-1   ]: Connection 'model.media_analytics.stg_campaigns' was properly closed.
+[0m18:43:59.275648 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_engagement' was properly closed.
+[0m18:43:59.276113 [debug] [Dummy-1   ]: Connection 'model.media_analytics.dim_creatives' was properly closed.
+[0m18:43:59.276564 [debug] [Dummy-1   ]: Connection 'model.media_analytics.dim_campaigns' was properly closed.
+[0m18:43:59.277045 [debug] [Dummy-1   ]: Connection 'model.media_analytics.rpt_creative_roas' was properly closed.
+[0m18:43:59.277566 [debug] [Dummy-1   ]: Connection 'model.media_analytics.int_creative_spend' was properly closed.
+[0m18:43:59.278035 [debug] [Dummy-1   ]: Connection 'model.media_analytics.fct_creative_performance' was properly closed.
+[0m18:43:59.278997 [info ] [Dummy-1   ]: 
+[0m18:43:59.279704 [info ] [Dummy-1   ]: Finished running 4 table models, 9 view models in 0 hours 0 minutes and 13.88 seconds (13.88s).
+[0m18:43:59.282832 [debug] [Dummy-1   ]: Command end result
+[0m18:43:59.323213 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m18:43:59.326148 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m18:43:59.335367 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m18:43:59.336105 [info ] [Dummy-1   ]: 
+[0m18:43:59.336981 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m18:43:59.337672 [info ] [Dummy-1   ]: 
+[0m18:43:59.338416 [info ] [Dummy-1   ]: Done. PASS=13 WARN=0 ERROR=0 SKIP=0 TOTAL=13
+[0m18:43:59.340381 [debug] [Dummy-1   ]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 15.227148, "process_in_blocks": "0", "process_kernel_time": 0.9, "process_mem_max_rss": "491300", "process_out_blocks": "0", "process_user_time": 6.79}
+[0m18:43:59.341106 [debug] [Dummy-1   ]: Command `cli run` succeeded at 18:43:59.340807 after 15.23 seconds
+[0m18:43:59.341686 [debug] [Dummy-1   ]: Flushing usage events
